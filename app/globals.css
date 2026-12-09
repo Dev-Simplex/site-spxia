@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './marca.css';
+@import './conversa.css';
+@import './inicio.css';
+@import './oferta-atende.css';
+@import './oferta-monta.css';
 
 /* Tema claro da marca SPXia (manual de 05/10/2026): Azul Pulso #001FDA,
    Verde Pulso #1EC737, Azul Profundo #07174F, Azul Horizonte #57B1D8, branco.
@@ -40,6 +45,19 @@
   --color-brand-green: var(--brand-green);
   --color-brand-deep: var(--brand-deep);
   --color-brand-sky: var(--brand-sky);
+  /* Mundo do site de vendas (app/marca.css) */
+  --color-noite: var(--noite);
+  --color-fio: var(--fio);
+  --color-pulso: var(--pulso);
+  --color-profundo: var(--profundo);
+  --color-horizonte: var(--horizonte);
+  --color-verde: var(--verde);
+  --color-papel: var(--papel);
+  --color-chao: var(--chao);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-sobre-pulso: var(--sobre-pulso);
+  --color-sobre-profundo: var(--sobre-profundo);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

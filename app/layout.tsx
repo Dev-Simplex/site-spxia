@@ -3,7 +3,7 @@ import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import { I18nProvider } from '@/lib/i18n/context'
 import { AuthProvider } from '@/contexts/auth-context'
-import { SitePreloader } from '@/components/ui/site-preloader'
+import { PREVIA } from '@/lib/site/contato'
 import './globals.css'
 
 const inter = Inter({
@@ -12,13 +12,14 @@ const inter = Inter({
   display: 'swap',
 })
 
+const title = 'SPXia | Inteligência artificial que atende seu cliente na hora'
 const description =
-  'A SPXia conecta a IA ao atendimento e aos processos da sua empresa para reduzir tarefas repetitivas. IA de atendimento integrada ao CRM imobiliário.'
+  'A SPXia, de Sinop/MT, coloca inteligência artificial para atender seus clientes no WhatsApp e no Instagram a qualquer hora e entregar a conversa pronta para a sua equipe.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://spx.ia.br'),
   title: {
-    default: 'SPXia | Sua rotina pode ser mais simples',
+    default: title,
     template: '%s | SPXia',
   },
   description,
@@ -36,13 +37,13 @@ export const metadata: Metadata = {
     'consultoria em IA',
     'Mato Grosso',
     'SPXia',
-    'Simplex Soluções',
+    'Sinop',
   ],
   openGraph: {
     type: 'website',
     url: '/',
     siteName: 'SPXia',
-    title: 'SPXia | Sua rotina pode ser mais simples',
+    title,
     description,
     locale: 'pt_BR',
     images: [
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SPXia | Sua rotina pode ser mais simples',
+    title,
     description,
     images: ['/og.png'],
   },
@@ -66,6 +67,8 @@ export const metadata: Metadata = {
   icons: {
     apple: '/apple-icon.png',
   },
+  // A prévia fica fora dos buscadores.
+  ...(PREVIA ? { robots: { index: false, follow: false } } : {}),
 }
 
 export default function RootLayout({
@@ -79,13 +82,16 @@ export default function RootLayout({
         className={`font-sans antialiased ${inter.variable}`}
       >
         <I18nProvider>
-          <SitePreloader />
           <AuthProvider>{children}</AuthProvider>
         </I18nProvider>
-        {/* Microsoft Clarity (mapa de calor e gravação de sessão). O /admin mascara o texto com data-clarity-mask. */}
-        <Script id="microsoft-clarity" strategy="afterInteractive">
-          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yyrbdv6pib");`}
-        </Script>
+        {/* Microsoft Clarity (mapa de calor e gravação de sessão). O /admin e a demonstração de IA (o que o visitante
+            escreve e o que a página monta com isso) mascaram o texto com data-clarity-mask.
+            A prévia não grava sessão, para não misturar com os dados do site no ar. */}
+        {!PREVIA && (
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yyrbdv6pib");`}
+          </Script>
+        )}
       </body>
     </html>
   )

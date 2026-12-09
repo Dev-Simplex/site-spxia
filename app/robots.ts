@@ -1,6 +1,11 @@
 import type { MetadataRoute } from 'next'
 
+import { PREVIA } from '@/lib/site/contato'
+
 export default function robots(): MetadataRoute.Robots {
+  // A prévia fica fora dos buscadores.
+  if (PREVIA) return { rules: [{ userAgent: '*', disallow: '/' }] }
+
   return {
     rules: [
       {

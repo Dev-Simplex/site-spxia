@@ -1,0 +1,1277 @@
+/*
+ * As páginas do que a SPXia monta e de quem ela é: /automacoes, /consultoria e /sobre.
+ * Usa a base da marca (marca.css) e a língua das peças da página inicial (inicio.css): quadro
+ * de cinza-azulado com um pedaço de tela dentro, janela branca com sombra funda, nome grande
+ * que ganha peso ao entrar na tela.
+ *
+ * Movimento: o estado escrito aqui é o de repouso, com tudo à vista. Os gestos de entrada são
+ * dirigidos pela rolagem e só existem para quem aceita movimento e tem navegador que os conhece.
+ */
+
+/* ---------- Comum ---------- */
+
+/* O título da dobra à esquerda e a frase de apoio à direita, no pé dele. */
+.auto-cabeca,
+.consul-cabeca {
+  display: grid;
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+
+@media (min-width: 1000px) {
+  .auto-cabeca,
+  .consul-cabeca {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
+
+/* ---------- /automacoes: o que já roda sozinho ---------- */
+
+.auto-rodam__grade {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* Cada rotina num quadro: o nome, a frase e a tela dela, que encosta no pé do quadro. */
+.auto-peca {
+  --peca: clamp(1.5rem, 2.6vw, 2.25rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  min-width: 0;
+  padding: var(--peca);
+  border-radius: var(--canto);
+  background: var(--chao);
+  /*
+   * clip, e não hidden: o quadro corta a tela dele sem virar a caixa de rolagem que mede os
+   * gestos. O hidden fica para o navegador que ainda não conhece o clip.
+   */
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.auto-peca__texto {
+  max-width: 25rem;
+}
+
+.auto-peca h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.auto-peca__texto p {
+  margin-top: 0.625rem;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.auto-rodam__legenda {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+/* Cobrança: o boleto e o Pix prontos, os passos da IA e a decisão, que é de quem visita. */
+
+.auto-cobranca {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: auto;
+}
+
+.auto-cobranca__passos li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0 0.75rem;
+  padding-block: 0.6875rem;
+  border-top: 1px solid #dde2f4;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.auto-cobranca__passos svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.3125rem;
+  border-radius: 50%;
+  background: var(--pulso);
+  color: #fff;
+}
+
+/* O passo da pessoa fica em aberto até ela aprovar. */
+.auto-cobranca__decisao > svg {
+  background: transparent;
+  color: transparent;
+  box-shadow: inset 0 0 0 1.5px #8e9bd6;
+  transition:
+    background-color 0.25s ease-out,
+    color 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.auto-cobranca__decisao > span {
+  color: var(--tinta-2);
+}
+
+.auto-cobranca__decisao button {
+  grid-column: 2;
+  justify-self: start;
+  min-height: 2.75rem;
+  margin-top: 0.625rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--pulso);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out,
+    box-shadow 0.2s ease-out,
+    transform 0.14s ease-out;
+}
+
+.auto-cobranca__decisao button:active {
+  transform: scale(0.97);
+}
+
+/* O contorno de foco acompanha a forma do botão. */
+.mundo .auto-cobranca__decisao button:focus-visible {
+  border-radius: 999px;
+}
+
+.auto-peca--cobranca[data-aprovado] .auto-cobranca__decisao > svg {
+  background: var(--verde);
+  color: var(--profundo);
+  box-shadow: none;
+}
+
+.auto-peca--cobranca[data-aprovado] .auto-cobranca__decisao > span {
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.auto-peca--cobranca[data-aprovado] .auto-cobranca__decisao button {
+  background: transparent;
+  color: var(--pulso);
+  box-shadow: inset 0 0 0 1.5px #b6c0e8;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .auto-cobranca__decisao button:hover {
+    background: #1a3bf2;
+  }
+
+  .auto-peca--cobranca[data-aprovado] .auto-cobranca__decisao button:hover {
+    background: #e3e8fb;
+  }
+}
+
+/* O papel da cobrança: o código de barras do boleto e o QR do Pix, só como desenho. */
+.auto-cobranca__papel {
+  position: relative;
+  order: -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.375rem 1.25rem;
+  align-items: end;
+  padding: 0.875rem 1.125rem 1.125rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 24px 40px -28px rgb(7 23 79 / 0.5);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transition: transform 0.3s var(--saida);
+}
+
+.auto-cobranca__papel p:nth-of-type(2) {
+  grid-area: 1 / 2;
+}
+
+.auto-cobranca__barras {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  fill: var(--tinta);
+}
+
+.auto-cobranca__qr {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--tinta);
+  fill: currentColor;
+}
+
+/* A confirmação aparece no próprio papel quando a pessoa aprova. */
+.auto-cobranca__ok {
+  position: absolute;
+  top: -0.625rem;
+  right: -0.5rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.4375rem;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--profundo);
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.3s var(--saida);
+}
+
+.auto-peca--cobranca[data-aprovado] .auto-cobranca__ok {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ata: a reunião acabou (a linha ficou muda) e a folha da ata já está na mesa. */
+
+.auto-peca--ata {
+  background: var(--profundo);
+  color: #fff;
+}
+
+.auto-peca--ata .auto-peca__texto p {
+  color: var(--sobre-profundo);
+}
+
+.auto-ata {
+  margin-top: auto;
+  margin-bottom: calc(-1 * var(--peca));
+}
+
+.auto-ata__fim {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.auto-ata__fim svg {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.4375rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.auto-ata__fim i {
+  flex: 1;
+  border-top: 2px dotted rgb(255 255 255 / 0.42);
+}
+
+.auto-ata__folha {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.375rem 1.75rem;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: #fff;
+  color: var(--tinta);
+}
+
+.auto-ata__folha > p {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.auto-ata__folha ul {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 0.875rem;
+}
+
+.auto-ata__folha li {
+  display: grid;
+  grid-template-columns: 0.875rem minmax(0, 1fr);
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.auto-ata__folha li svg {
+  width: 0.875rem;
+  margin-top: 0.3em;
+  color: var(--pulso);
+}
+
+/* Contrato: os dados do cadastro em cima e, embaixo, a folha com cada um no seu lugar. */
+
+.auto-contrato {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: auto;
+  margin-bottom: calc(-1 * var(--peca));
+}
+
+.auto-contrato__dados > p {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.auto-contrato__dados ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.625rem;
+}
+
+.auto-contrato__dados li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.3125rem 0.75rem 0.3125rem 0.375rem;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.auto-contrato__dados svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0.21875rem;
+  border-radius: 50%;
+  background: var(--pulso);
+  color: #fff;
+}
+
+.auto-contrato__folha {
+  padding: 1.25rem 1.375rem 2rem;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: #fff;
+  box-shadow: 0 -18px 40px -30px rgb(7 23 79 / 0.5);
+}
+
+.auto-contrato__folha > p:first-child {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.auto-contrato__folha > p + p {
+  margin-top: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.95;
+}
+
+/* Cada dado do cliente entra no texto como um campo preenchido. */
+.auto-contrato__folha b {
+  padding: 0.125rem 0.4375rem 0.1875rem;
+  border-radius: 0.4375rem;
+  background: #e3e8fb;
+  color: var(--pulso);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Grupos: as conversas se empilham e somem para cima; o resumo é uma mensagem só. */
+
+.auto-grupos {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.auto-grupos__conversa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  max-height: 10.5rem;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 58%);
+  -webkit-mask-image: linear-gradient(transparent, #000 58%);
+}
+
+.auto-grupos__conversa li {
+  flex: none;
+  max-width: 92%;
+  padding: 0.5rem 0.875rem 0.5625rem;
+  border-radius: 1.125rem;
+  border-bottom-left-radius: 0.375rem;
+  background: #fff;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.auto-grupos__conversa b {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--pulso);
+}
+
+.auto-grupos__resumo {
+  padding: 1.125rem 1.25rem 1.25rem;
+  border-radius: 1.25rem;
+  border-bottom-right-radius: 0.375rem;
+  background: var(--pulso);
+  color: #fff;
+}
+
+.auto-grupos__resumo > p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.auto-grupos__resumo > p svg {
+  width: 0.875rem;
+}
+
+.auto-grupos__resumo ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.auto-grupos__resumo li {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--sobre-pulso);
+}
+
+.auto-grupos__resumo b {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Memória: a peça é uma janela. A pessoa escolhe a pergunta e a resposta vem com a origem. */
+
+.auto-peca--memoria {
+  border: 1px solid var(--fio);
+  background: #fff;
+  box-shadow:
+    0 50px 80px -56px rgb(7 23 79 / 0.42),
+    0 18px 36px -28px rgb(7 23 79 / 0.2);
+}
+
+.auto-memoria {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.auto-memoria__escolha {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.auto-memoria__escolha > p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.auto-memoria__escolha button {
+  min-height: 2.75rem;
+  padding: 0.5625rem 1rem 0.625rem;
+  border-radius: 1.25rem;
+  border-bottom-left-radius: 0.375rem;
+  background: var(--chao);
+  color: var(--tinta);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out,
+    transform 0.14s ease-out;
+}
+
+.auto-memoria__escolha button:active {
+  transform: scale(0.98);
+}
+
+.mundo .auto-memoria__escolha button:focus-visible {
+  border-radius: 1.25rem;
+  border-bottom-left-radius: 0.375rem;
+}
+
+.auto-memoria__escolha button[aria-pressed='true'] {
+  background: var(--pulso);
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .auto-memoria__escolha button:not([aria-pressed='true']):hover {
+    background: #e3e8fb;
+  }
+}
+
+/* As respostas ocupam o mesmo lugar: a peça tem a altura da maior e nada pula na troca. */
+.auto-memoria__respostas {
+  display: grid;
+}
+
+.auto-memoria__resposta {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.auto-memoria__resposta[data-ativa] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.auto-memoria__resposta > p:first-child {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  gap: 0.75rem;
+  font-size: clamp(1.1875rem, 1rem + 0.9vw, 1.5rem);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.auto-memoria__resposta > p:first-child svg {
+  width: 1.125rem;
+  margin-top: 0.3em;
+  color: var(--pulso);
+}
+
+.auto-memoria__fontes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+  margin-top: 1rem;
+  padding-left: 1.875rem;
+  font-size: 0.875rem;
+  color: var(--tinta-2);
+}
+
+.auto-memoria__fontes span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem 0.3125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--chao);
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.auto-memoria__fontes svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--pulso);
+}
+
+@media (min-width: 640px) {
+  .auto-grupos {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: end;
+    gap: 1.25rem;
+  }
+
+  .auto-grupos__conversa {
+    max-height: 15rem;
+  }
+
+  /* O papel deixa de ser uma tira e vira a folha em pé, inclinada, que sai pelo pé do quadro. */
+  .auto-cobranca {
+    grid-template-columns: minmax(0, 1fr) clamp(11rem, 34%, 13.5rem);
+    align-items: end;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .auto-cobranca__papel {
+    order: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    margin-bottom: calc(-1 * var(--peca) - 1.75rem);
+    padding: 1.125rem 1.25rem 3.25rem;
+    border-radius: 1.125rem;
+    transform: rotate(3deg);
+    transform-origin: 0 100%;
+  }
+
+  .auto-cobranca__papel p:nth-of-type(2) {
+    grid-area: auto;
+    margin-top: 0.625rem;
+    padding-top: 0.875rem;
+    border-top: 1px dashed #b6c0e8;
+  }
+
+  .auto-cobranca__qr {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .auto-peca--cobranca[data-aprovado] .auto-cobranca__papel {
+    transform: rotate(0deg) translateY(-0.625rem);
+  }
+}
+
+@media (min-width: 1000px) {
+  .auto-rodam__grade {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .auto-peca--cobranca,
+  .auto-peca--grupos {
+    grid-column: span 7;
+  }
+
+  .auto-peca--ata,
+  .auto-peca--contrato {
+    grid-column: span 5;
+  }
+
+  .auto-peca--memoria {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .auto-peca--memoria .auto-peca__texto {
+    flex: 0 0 24%;
+  }
+
+  .auto-memoria {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+
+  /* A folha do contrato fica inclinada e sai pelo canto do quadro. */
+  .auto-contrato__folha {
+    margin-right: calc(-1 * var(--peca) - 1.5rem);
+    margin-bottom: -1.5rem;
+    padding: 1.25rem 4.5rem 3.5rem 1.375rem;
+    border-radius: 1.25rem 0 0;
+    transform: rotate(-2deg);
+    transform-origin: 0 100%;
+  }
+}
+
+/* ---------- /automacoes: sistemas no ar ---------- */
+
+.auto-sistemas {
+  --auto-vao: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* O mascote que monta fica de pé na primeira linha da lista. */
+.auto-sistemas__cabeca {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem clamp(1rem, 4vw, 3rem);
+  align-items: end;
+}
+
+.auto-sistemas__cabeca .apoio {
+  margin-top: 1.25rem;
+}
+
+.auto-sistemas__desenho {
+  position: relative;
+  z-index: 1;
+  width: clamp(6.25rem, 15vw, 13.5rem);
+  height: auto;
+  margin-bottom: calc(-1 * var(--auto-vao) - 0.125rem);
+}
+
+.auto-sistemas__lista {
+  margin-top: var(--auto-vao);
+}
+
+.auto-sistema {
+  display: grid;
+  gap: 0.5rem 2.5rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1px solid #dde2f4;
+}
+
+.auto-sistema:last-child {
+  border-bottom: 1px solid #dde2f4;
+}
+
+.titulo.auto-sistema__nome {
+  font-size: clamp(1.75rem, 1rem + 2.4vw, 3rem);
+  line-height: 1.05;
+}
+
+.auto-sistema__d {
+  max-width: 28em;
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.auto-sistema__ramo {
+  font-weight: 600;
+  color: var(--pulso);
+}
+
+@media (min-width: 900px) {
+  .auto-sistema {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 2fr);
+    align-items: baseline;
+  }
+
+  .auto-sistema__ramo {
+    text-align: right;
+  }
+}
+
+/* ---------- Princípios: afirmações grandes (/automacoes e /sobre) ---------- */
+
+.auto-principios__lista,
+.sobre-principios__lista {
+  display: grid;
+  gap: clamp(1.75rem, 3.6vw, 3.25rem);
+}
+
+.auto-principios__lista li,
+.sobre-principios__lista li {
+  display: grid;
+  grid-template-columns: clamp(1.125rem, 1.9vw, 1.75rem) minmax(0, 1fr);
+  gap: clamp(0.875rem, 1.6vw, 1.5rem);
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
+}
+
+.auto-principios__lista li > svg,
+.sobre-principios__lista li > svg {
+  margin-top: 0.2em;
+  color: var(--pulso);
+}
+
+.titulo.auto-principios__frase,
+.titulo.sobre-principios__frase {
+  max-width: 21em;
+  font-size: 1em;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+/* Em /automacoes o mascote da chave fica de pé na borda do bloco seguinte. */
+.auto-principios {
+  position: relative;
+  z-index: 1;
+  --auto-pe: clamp(3.75rem, 6.5vw, 6.5rem);
+}
+
+.auto-principios__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.auto-principios__desenho {
+  justify-self: end;
+  width: clamp(9rem, 38vw, 13rem);
+  height: auto;
+  margin-top: 2rem;
+  margin-bottom: calc(-1 * var(--auto-pe) - 0.5rem);
+  pointer-events: none;
+}
+
+@media (min-width: 1000px) {
+  .auto-principios__grade {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: 2rem;
+  }
+
+  .auto-principios__grade > .titulo,
+  .auto-principios__lista {
+    grid-column: 1;
+  }
+
+  .auto-principios__desenho {
+    grid-area: 1 / 2 / span 2 / auto;
+    align-self: end;
+    width: min(100%, 21rem);
+    margin-top: 0;
+  }
+}
+
+/* Em /sobre os princípios são a noite da página: Azul Profundo e as estrelas da marca. */
+.sobre-principios {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.sobre-principios__lista li > svg {
+  color: var(--horizonte);
+}
+
+/* As estrelas ficam onde o texto não chega: no respiro de cima e, na tela larga, à direita das frases. */
+.sobre-principios__estrela {
+  position: absolute;
+  color: #fff;
+  pointer-events: none;
+}
+
+.sobre-principios__estrela--a {
+  right: 6%;
+  top: 1.125rem;
+  width: 1.5rem;
+}
+
+.sobre-principios__estrela--b,
+.sobre-principios__estrela--c {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .sobre-principios__lista {
+    max-width: 78%;
+  }
+
+  .sobre-principios__estrela--a {
+    top: clamp(3.5rem, 7vw, 6.5rem);
+    width: clamp(1.75rem, 2.6vw, 2.5rem);
+  }
+
+  .sobre-principios__estrela--b {
+    display: block;
+    right: 14%;
+    top: 34%;
+    width: 0.875rem;
+    color: var(--horizonte);
+  }
+
+  .sobre-principios__estrela--c {
+    display: block;
+    right: 9%;
+    top: 58%;
+    width: 0.5rem;
+    opacity: 0.7;
+  }
+}
+
+/* ---------- /consultoria ---------- */
+
+/* O caminho: a conversa desenhada e as três respostas que a empresa leva. */
+.consul-caminho {
+  overflow: hidden;
+  overflow: clip;
+}
+
+.consul-caminho__grade {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.consul-caminho__desenho {
+  position: relative;
+  order: 2;
+  width: min(100%, 26rem);
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+/* A forma do símbolo por trás do desenho, cortada pela dobra. */
+.consul-caminho__desenho::before {
+  content: '';
+  position: absolute;
+  left: -22%;
+  top: -26%;
+  z-index: -1;
+  width: 150%;
+  aspect-ratio: 734 / 691;
+  background: var(--pulso);
+  opacity: 0.07;
+  mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+  -webkit-mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+}
+
+.consul-caminho__desenho img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.consul-caminho__recebe {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+.consul-caminho__respostas {
+  margin-top: 0.75rem;
+}
+
+.consul-caminho__respostas li {
+  display: grid;
+  grid-template-columns: clamp(1.75rem, 2.6vw, 2.25rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.875rem, 1.4vw, 1.25rem);
+  padding-block: clamp(0.75rem, 1.4vw, 1.0625rem);
+  border-top: 1px solid #dde2f4;
+  font-size: clamp(1.375rem, 1rem + 1.7vw, 2.25rem);
+  font-weight: 300;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+}
+
+.consul-caminho__respostas li:last-child {
+  border-bottom: 1px solid #dde2f4;
+}
+
+.consul-caminho__respostas svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 22%;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--profundo);
+}
+
+@media (min-width: 1000px) {
+  .consul-caminho__grade {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .consul-caminho__desenho {
+    order: 0;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* O treinamento: os programas em linhas e a turma desenhada, de pé na borda do bloco seguinte. */
+.consul-treino {
+  position: relative;
+  z-index: 1;
+  --consul-pe: clamp(3.75rem, 6.5vw, 6.5rem);
+}
+
+.consul-treino__lista {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.consul-programa {
+  display: grid;
+  gap: 0.375rem 2.5rem;
+  padding-block: clamp(1.25rem, 2.6vw, 2rem);
+  border-top: 1px solid var(--fio);
+}
+
+.consul-programa:last-child {
+  border-bottom: 1px solid var(--fio);
+}
+
+.titulo.consul-programa__nome {
+  font-size: clamp(1.625rem, 1rem + 2.2vw, 2.75rem);
+  line-height: 1.06;
+}
+
+.consul-programa__publico {
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.consul-treino__fim {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: end;
+}
+
+.titulo.consul-treino__usa {
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+}
+
+.consul-treino__desenho {
+  justify-self: center;
+  width: min(100%, 30rem);
+  height: auto;
+  margin-bottom: calc(-1 * var(--consul-pe) - 0.25rem);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .consul-programa {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 1000px) {
+  .consul-treino__fim {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  }
+
+  .titulo.consul-treino__usa {
+    align-self: center;
+  }
+
+  .consul-treino__desenho {
+    justify-self: end;
+    width: 100%;
+  }
+}
+
+/* ---------- /sobre ---------- */
+
+/* A gente: a frase e o quadro onde entra a foto da equipe. Até lá, a dupla da marca. */
+.sobre-gente__grade {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.titulo.sobre-gente__frase {
+  font-size: clamp(1.75rem, 1rem + 2.3vw, 2.875rem);
+  line-height: 1.1;
+}
+
+.sobre-gente__quadro {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  aspect-ratio: 3 / 2;
+  border-radius: clamp(1.75rem, 4vw, 2.75rem);
+  background: var(--chao);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sobre-gente__forma {
+  position: absolute;
+  right: -16%;
+  bottom: -52%;
+  z-index: -1;
+  width: 88%;
+  max-width: none;
+  height: auto;
+  opacity: 0.1;
+}
+
+.sobre-gente__desenho {
+  width: 56%;
+  height: auto;
+  margin-bottom: 5%;
+}
+
+@media (min-width: 1000px) {
+  .sobre-gente__grade {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* O lugar: o endereço é o título da dobra e, ao lado, o cartão da empresa. */
+.sobre-lugar {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.sobre-lugar::before {
+  content: '';
+  position: absolute;
+  right: -6%;
+  top: -22%;
+  z-index: -1;
+  width: min(48rem, 92%);
+  aspect-ratio: 734 / 691;
+  background: var(--pulso);
+  opacity: 0.05;
+  mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+  -webkit-mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+}
+
+.sobre-lugar__grade {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.sobre-lugar__endereco {
+  font-style: normal;
+}
+
+.titulo.sobre-lugar__rua {
+  font-size: clamp(1.875rem, 1rem + 2.9vw, 3.5rem);
+}
+
+.sobre-lugar__mapa {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .seguir.sobre-lugar__mapa:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* O cartão de visita: quem é a empresa no papel e por onde falar com ela. */
+.sobre-lugar__cartao {
+  width: min(100%, 27rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--canto);
+  background: #fff;
+  box-shadow:
+    0 50px 80px -48px rgb(7 23 79 / 0.45),
+    0 18px 36px -24px rgb(7 23 79 / 0.22);
+}
+
+.sobre-lugar__simbolo {
+  width: 2.75rem;
+  height: auto;
+}
+
+.sobre-lugar__empresa {
+  margin-top: 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.sobre-lugar__empresa span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sobre-lugar__contatos {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--fio);
+}
+
+.sobre-lugar__contatos dt {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--tinta-2);
+}
+
+.sobre-lugar__contatos dd {
+  font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sobre-lugar__contatos dd a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--pulso);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sobre-lugar__contatos dd a:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 1000px) {
+  .sobre-lugar__grade {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  /* Pousado na mesa, um pouco torto. */
+  .sobre-lugar__cartao {
+    justify-self: end;
+    transform: rotate(-2deg);
+  }
+}
+
+/* ---------- Movimento ---------- */
+
+@keyframes auto-chega {
+  from {
+    opacity: 0.25;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes auto-preenche {
+  from {
+    background-color: transparent;
+    color: transparent;
+    box-shadow: inset 0 0 0 1.5px #b6c0e8;
+  }
+}
+
+@keyframes consul-confere {
+  from {
+    background-color: transparent;
+    color: transparent;
+    box-shadow: inset 0 0 0 1.5px #8e9bd6;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auto-memoria__resposta[data-ativa] {
+    transition:
+      opacity 0.22s ease-out,
+      filter 0.22s ease-out;
+  }
+
+  .auto-memoria__resposta:not([data-ativa]) {
+    filter: blur(2px);
+  }
+
+  /*
+   * Um gesto por peça, tocado pela rolagem: a folha da ata sobe, os campos do contrato se
+   * preenchem um a um, o resumo dos grupos chega, as respostas da consultoria são conferidas.
+   */
+  @supports (animation-timeline: view()) {
+    .auto-ata__folha,
+    .auto-grupos__resumo {
+      animation: auto-chega linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    .auto-contrato__folha b {
+      animation: auto-preenche linear both;
+      animation-timeline: view();
+      animation-range: cover calc(12% + var(--i) * 4%) cover calc(20% + var(--i) * 4%);
+    }
+
+    .consul-caminho__respostas svg {
+      animation: consul-confere linear both;
+      animation-timeline: view();
+      animation-range: cover calc(14% + var(--i) * 5%) cover calc(24% + var(--i) * 5%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-cobranca__papel,
+  .auto-cobranca__ok,
+  .auto-cobranca__decisao > svg,
+  .auto-cobranca__decisao button,
+  .auto-memoria__escolha button {
+    transition: none;
+  }
+}
