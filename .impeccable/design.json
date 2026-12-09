@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T12:00:00-03:00",
+  "title": "Design System: SPXia, site de vendas",
+  "extensions": {
+    "colorMeta": {
+      "azul-pulso": {
+        "role": "primary",
+        "displayName": "Azul Pulso",
+        "canonical": "#001FDA",
+        "tonalRamp": [
+          "#081045",
+          "#001387",
+          "#001bc1",
+          "#0024fb",
+          "#3753ff",
+          "#7185ff",
+          "#b2bcf8",
+          "#ebedfa"
+        ]
+      },
+      "azul-profundo": {
+        "role": "secondary",
+        "displayName": "Azul Profundo",
+        "canonical": "#07174F",
+        "tonalRamp": [
+          "#0d1840",
+          "#0b247c",
+          "#1034b1",
+          "#1443e7",
+          "#476cef",
+          "#7c97f3",
+          "#b8c5f2",
+          "#eceff9"
+        ]
+      },
+      "azul-horizonte": {
+        "role": "secondary",
+        "displayName": "Azul Horizonte",
+        "canonical": "#57B1D8",
+        "tonalRamp": [
+          "#132e39",
+          "#19546d",
+          "#24789d",
+          "#2f9dcc",
+          "#5cb4d9",
+          "#8cc9e4",
+          "#bfdeeb",
+          "#edf4f7"
+        ]
+      },
+      "verde-pulso": {
+        "role": "tertiary",
+        "displayName": "Verde Pulso",
+        "canonical": "#1EC737",
+        "tonalRamp": [
+          "#103d16",
+          "#127520",
+          "#19a82e",
+          "#21da3c",
+          "#51e567",
+          "#84ec93",
+          "#bbefc3",
+          "#edf8ee"
+        ]
+      },
+      "noite": {
+        "role": "secondary",
+        "displayName": "Azul Noite",
+        "canonical": "#040D33",
+        "tonalRamp": [
+          "#0c1640",
+          "#0a207d",
+          "#0e2eb3",
+          "#123be9",
+          "#4566f0",
+          "#7b93f5",
+          "#b7c3f3",
+          "#eceef9"
+        ]
+      },
+      "chao": {
+        "role": "neutral",
+        "displayName": "Chão",
+        "canonical": "#F4F6FD",
+        "tonalRamp": [
+          "#111a3b",
+          "#152972",
+          "#1e3ba3",
+          "#274dd5",
+          "#5574e0",
+          "#879de9",
+          "#bdc8ed",
+          "#edeff8"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta 2",
+        "canonical": "#4A5578",
+        "tonalRamp": [
+          "#1f222e",
+          "#333b53",
+          "#4a5577",
+          "#606e9b",
+          "#838eb3",
+          "#a7afc9",
+          "#cdd1dd",
+          "#f0f1f4"
+        ]
+      },
+      "sobre-profundo": {
+        "role": "neutral",
+        "displayName": "Sobre Profundo",
+        "canonical": "#C3CCEC",
+        "tonalRamp": [
+          "#161d36",
+          "#203066",
+          "#2e4493",
+          "#3c59bf",
+          "#677ecf",
+          "#93a3dd",
+          "#c3cbe7",
+          "#eef0f6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "titulo": {
+        "displayName": "Título de dobra",
+        "purpose": "h2 de cada faixa: leve (300) com o fecho em negrito (700)."
+      },
+      "titulo-capa": {
+        "displayName": "Título de capa",
+        "purpose": "h1 da capa; encolhe com a altura da tela em 1000px+."
+      },
+      "titulo-oferta": {
+        "displayName": "Título de oferta",
+        "purpose": "h1 das páginas de oferta."
+      },
+      "relogio-do-amanhecer": {
+        "displayName": "Relógio do amanhecer",
+        "purpose": "A hora que corre de 05:00 a 08:00, tabular."
+      },
+      "titulo-de-quadro": {
+        "displayName": "Título de quadro",
+        "purpose": "Nome de solução ou rotina, 700."
+      },
+      "texto-grande": {
+        "displayName": "Texto grande",
+        "purpose": "Frase de abertura de bloco, 300."
+      },
+      "apoio": {
+        "displayName": "Apoio",
+        "purpose": "Leitura sob o título, até 34em."
+      },
+      "corpo": {
+        "displayName": "Corpo",
+        "purpose": "Padrão do .mundo, 400."
+      },
+      "pergunta": {
+        "displayName": "Pergunta",
+        "purpose": "Summary das perguntas frequentes, 600."
+      },
+      "fala": {
+        "displayName": "Fala",
+        "purpose": "Balão da conversa."
+      },
+      "botao": {
+        "displayName": "Botão",
+        "purpose": "Rótulo do botão de chamar, 700."
+      },
+      "navegacao": {
+        "displayName": "Navegação",
+        "purpose": "Links do cabeçalho, 500; atual em 700."
+      },
+      "nota": {
+        "displayName": "Nota",
+        "purpose": "Legenda e aviso de medição."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tela-acesa",
+        "value": "0 56px 80px -38px rgb(1 5 24 / 0.9), 0 20px 40px -20px rgb(1 5 24 / 0.6)",
+        "purpose": "Tela da conversa sobre a noite."
+      },
+      {
+        "name": "janela-sobre-branco",
+        "value": "0 50px 80px -48px rgb(7 23 79 / 0.45), 0 18px 36px -24px rgb(7 23 79 / 0.22)",
+        "purpose": "Janela da manhã e conversa anotada."
+      },
+      {
+        "name": "peca-de-chao",
+        "value": "0 44px 70px -48px rgb(7 23 79 / 0.5)",
+        "purpose": "Recado; a agenda usa 0 40px 70px -40px rgb(4 13 51 / 0.7)."
+      },
+      {
+        "name": "papel-pequeno",
+        "value": "0 24px 40px -28px rgb(7 23 79 / 0.5)",
+        "purpose": "Papel da cobrança."
+      },
+      {
+        "name": "botao-verde",
+        "value": "0 16px 28px -16px rgb(30 199 55 / 0.85)",
+        "purpose": "Brilho verde baixo do botão de chamar; hover 0 22px 34px -16px rgb(30 199 55 / 0.9)."
+      },
+      {
+        "name": "quadro-levantado",
+        "value": "0 34px 50px -34px rgb(7 23 79 / 0.45)",
+        "purpose": "Hover do quadro de solução, só com ponteiro fino."
+      }
+    ],
+    "motion": [
+      {
+        "name": "saida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva da marca: hover, entrada de peça, menu."
+      },
+      {
+        "name": "fala-entra",
+        "value": "0.45s var(--saida)",
+        "purpose": "Fala, selo e sugestão chegam subindo 10px e crescendo de 0.97 a 1."
+      },
+      {
+        "name": "hover",
+        "value": "0.3s var(--saida)",
+        "purpose": "Botão e quadro sobem, seta anda."
+      },
+      {
+        "name": "cor",
+        "value": "0.2s ease-out",
+        "purpose": "Fundo, borda e cor de controles."
+      },
+      {
+        "name": "peso-da-capa",
+        "value": "0.32s step-end, atraso 90ms por palavra + 350ms",
+        "purpose": "Nove degraus de 50, de 300 a 700."
+      },
+      {
+        "name": "peso-da-rolagem",
+        "value": "step-end, animation-timeline: view(), range entry 10% cover 32%",
+        "purpose": "Quatro degraus (300 a 700) ligados à rolagem, só onde há animation-timeline."
+      },
+      {
+        "name": "folha-do-menu",
+        "value": "0.4s var(--saida), clip-path",
+        "purpose": "Menu do celular abre por recorte."
+      },
+      {
+        "name": "relogio-e-ceu",
+        "value": "requestAnimationFrame por rolagem (lib/site/dia.ts)",
+        "purpose": "Hora, céu, régua e cenas presas são escritos uma vez por quadro."
+      },
+      {
+        "name": "flutuar",
+        "value": "7s ease-in-out infinite",
+        "purpose": "Desenho da capa de oferta; pausado fora da tela e com reduzir movimento."
+      },
+      {
+        "name": "pisca",
+        "value": "1.1s ease-in-out infinite",
+        "purpose": "Pontos de digitando; exceção conhecida, pausada fora da tela."
+      },
+      {
+        "name": "onda",
+        "value": "1.15s ease-in-out infinite",
+        "purpose": "Onda da ligação; pausada fora da tela."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "minimo-do-relogio",
+        "value": "340px"
+      },
+      {
+        "name": "celular-largo",
+        "value": "480px"
+      },
+      {
+        "name": "campo-com-rotulo",
+        "value": "560px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "medicao",
+        "value": "700px"
+      },
+      {
+        "name": "quadro-largo",
+        "value": "900px"
+      },
+      {
+        "name": "duas-colunas-e-cena-presa",
+        "value": "1000px"
+      },
+      {
+        "name": "nav-completa",
+        "value": "1100px"
+      },
+      {
+        "name": "lua-no-ceu",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão de chamar",
+      "kind": "button",
+      "refersTo": "botao-chamar",
+      "description": "Pílula verde, a ação de cada dobra: abre o WhatsApp com a mensagem do assunto.",
+      "html": "<button class=\"ds-chamar\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z\"/></svg>Falar no WhatsApp</button>",
+      "css": ".ds-chamar{display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:3.5rem;padding:0 1.75rem;border-radius:999px;background:var(--verde,#1EC737);color:var(--profundo,#07174F);font:700 1.0625rem Inter,sans-serif;letter-spacing:-.01em;border:0;box-shadow:0 16px 28px -16px rgb(30 199 55 / .85);transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .2s ease-out}.ds-chamar:hover{background:#32D94B;transform:translateY(-2px)}.ds-chamar:active{transform:scale(.98)}.ds-chamar:focus-visible{outline:2px solid #001FDA;outline-offset:3px}.ds-chamar svg{width:1.375rem;height:1.375rem}"
+    },
+    {
+      "name": "Link de seguir",
+      "kind": "button",
+      "refersTo": "link-seguir",
+      "description": "Caminho secundário de cada dobra; a seta anda no hover.",
+      "html": "<a class=\"ds-seguir\" href=\"#\"><span>Ver como funciona</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></a>",
+      "css": ".ds-seguir{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;font:600 1rem Inter,sans-serif;color:#001FDA;text-decoration:none}.ds-seguir svg{width:1.125rem;height:1.125rem;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-seguir:hover span{text-decoration:underline}.ds-seguir:hover svg{transform:translateX(4px)}.ds-seguir:focus-visible{outline:2px solid #001FDA;outline-offset:3px;border-radius:.375rem}"
+    },
+    {
+      "name": "Campo do pedido",
+      "kind": "input",
+      "refersTo": "campo-do-pedido",
+      "description": "A pergunta da capa, sobre a noite: o visitante escreve o que a empresa vende.",
+      "html": "<div class=\"ds-noite\"><div class=\"ds-pedido\"><input placeholder=\"Ex.: vendo imóveis em Sinop\" aria-label=\"O que a sua empresa vende?\"><button class=\"ds-ver\" aria-label=\"Ver\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></button></div></div>",
+      "css": ".ds-noite{background:#07174F;padding:1.5rem;border-radius:1.75rem}.ds-pedido{position:relative}.ds-pedido input{width:100%;box-sizing:border-box;min-height:3.75rem;padding:0 4.25rem 0 1.5rem;border:1px solid rgb(255 255 255 / .34);border-radius:999px;background:rgb(255 255 255 / .07);color:#fff;font:1.0625rem Inter,sans-serif;caret-color:#fff;transition:border-color .2s ease-out,background-color .2s ease-out}.ds-pedido input::placeholder{color:#C3CCEC}.ds-pedido input:hover{border-color:rgb(255 255 255 / .6)}.ds-pedido input:focus-visible{outline:none;border-color:#fff;background:rgb(255 255 255 / .12)}.ds-ver{position:absolute;top:.375rem;right:.375rem;display:grid;place-items:center;width:3rem;height:3rem;border:0;border-radius:999px;background:#fff;color:#07174F}.ds-ver svg{width:1.25rem;height:1.25rem}.ds-ver:hover{background:#DBE2FF}"
+    },
+    {
+      "name": "Ramo",
+      "kind": "chip",
+      "refersTo": "ramo",
+      "description": "Pílula de contorno que preenche o pedido com um ramo de negócio.",
+      "html": "<div class=\"ds-noite\"><button class=\"ds-ramo\">Imobiliária</button> <button class=\"ds-ramo\">Ótica</button></div>",
+      "css": ".ds-noite{background:#07174F;padding:1.5rem;border-radius:1.75rem}.ds-ramo{min-height:2.5rem;padding:0 1rem;border:1px solid rgb(255 255 255 / .26);border-radius:999px;background:transparent;color:#C3CCEC;font:500 .9375rem Inter,sans-serif;transition:background-color .2s ease-out,border-color .2s ease-out,color .2s ease-out}.ds-ramo:hover{border-color:#fff;background:rgb(255 255 255 / .1);color:#fff}.ds-ramo:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Tela da conversa",
+      "kind": "custom",
+      "refersTo": "tela-da-conversa",
+      "description": "Peça-interface da capa: fala do cliente em Chão, fala da IA em Azul Pulso, selo de combinado em verde.",
+      "html": "<div class=\"ds-tela\"><div class=\"ds-topo\"><span class=\"ds-rosto\"></span><div><b>Atendente</b><small>atendendo agora</small></div></div><div class=\"ds-falas\"><p class=\"ds-fala ds-cliente\">Oi, ainda tem apartamento de dois quartos?</p><p class=\"ds-fala ds-ia\">Tem sim. Quer ver amanhã às 10:00?</p><span class=\"ds-combinado\"><i></i>Combinado</span></div></div>",
+      "css": ".ds-tela{width:min(100%,24rem);border-radius:2rem;background:#fff;color:#07174F;font-family:Inter,sans-serif;box-shadow:0 56px 80px -38px rgb(1 5 24 / .9),0 20px 40px -20px rgb(1 5 24 / .6);overflow:hidden}.ds-topo{display:flex;align-items:center;gap:.75rem;padding:.875rem 1.25rem;border-bottom:1px solid #E2E6F3}.ds-topo b{display:block;font-size:1.0625rem;letter-spacing:-.01em}.ds-topo small{font-size:.8125rem;color:#4A5578}.ds-rosto{width:2.75rem;height:2.75rem;border-radius:50%;background:#001FDA}.ds-falas{display:flex;flex-direction:column;gap:.625rem;padding:1.125rem}.ds-fala{max-width:86%;margin:0;padding:.625rem .9375rem .6875rem;border-radius:1.25rem;font-size:.9375rem;line-height:1.45}.ds-cliente{align-self:flex-start;border-bottom-left-radius:.375rem;background:#F4F6FD}.ds-ia{align-self:flex-end;border-bottom-right-radius:.375rem;background:#001FDA;color:#fff}.ds-combinado{align-self:center;display:inline-flex;align-items:center;gap:.5rem;padding:.4375rem .9375rem .4375rem .4375rem;border-radius:999px;background:#E2F7E6;font-size:.875rem;font-weight:600}.ds-combinado i{width:1.5rem;height:1.5rem;border-radius:50%;background:#1EC737}"
+    },
+    {
+      "name": "Medição",
+      "kind": "card",
+      "refersTo": "medicao",
+      "description": "Cartão branco de frase leve com número em negrito, sobre faixa Chão.",
+      "html": "<div class=\"ds-faixa\"><div class=\"ds-medicao\"><p class=\"ds-frase\">Em cem passagens para a equipe, <strong>quase todas aprovadas</strong>.</p></div></div>",
+      "css": ".ds-faixa{background:#F4F6FD;padding:1.5rem;border-radius:1.75rem}.ds-medicao{padding:1.375rem 2.25rem;border-radius:1.75rem;background:#fff;font-family:Inter,sans-serif}.ds-frase{margin:0;max-width:24em;font-size:1.25rem;font-weight:300;line-height:1.32;letter-spacing:-.015em;color:#4A5578}.ds-frase strong{font-weight:700;color:#07174F}"
+    },
+    {
+      "name": "Quadro de solução",
+      "kind": "card",
+      "refersTo": "quadro-de-solucao",
+      "description": "Quadro Chão inteiro clicável, com o nome da solução e a seta; sobe no hover com ponteiro fino.",
+      "html": "<a class=\"ds-quadro\" href=\"#\"><h3>Chat SPX</h3><p>Atende no WhatsApp e no Instagram a qualquer hora.</p><span class=\"ds-ir\">Ver o Chat SPX →</span></a>",
+      "css": ".ds-quadro{display:block;max-width:26rem;padding:2rem;border-radius:1.75rem;background:#F4F6FD;color:#07174F;font-family:Inter,sans-serif;text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s cubic-bezier(.16,1,.3,1)}.ds-quadro:hover{transform:translateY(-4px);box-shadow:0 34px 50px -34px rgb(7 23 79 / .45)}.ds-quadro:focus-visible{outline:2px solid #001FDA;outline-offset:3px}.ds-quadro h3{margin:0;font-size:1.75rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}.ds-quadro p{margin:.625rem 0 0;line-height:1.5;color:#4A5578}.ds-ir{display:inline-block;margin-top:1rem;font-weight:600;color:#001FDA}"
+    },
+    {
+      "name": "Título leve com fecho em negrito",
+      "kind": "custom",
+      "refersTo": "titulo",
+      "description": "A voz tipográfica do site: frase leve que termina em negrito.",
+      "html": "<h2 class=\"ds-titulo\">A noite inteira sem resposta. <strong>De manhã, tudo respondido.</strong></h2>",
+      "css": ".ds-titulo{margin:0;max-width:18em;font:300 clamp(2rem,1rem + 3.3vw,3.5rem) Inter,sans-serif;line-height:1.06;letter-spacing:-.036em;color:#07174F;text-wrap:balance}.ds-titulo strong{font-weight:700}"
+    },
+    {
+      "name": "Cabeçalho com relógio",
+      "kind": "nav",
+      "refersTo": "botao-chamar-pequeno",
+      "description": "Logo, relógio tabular com fio, navegação em pílula e botão verde pequeno. Muda de tom entre dia e noite.",
+      "html": "<header class=\"ds-cab\"><b class=\"ds-logo\">SPXia</b><span class=\"ds-relogio\">23:04</span><nav><a aria-current=\"page\" href=\"#\">Chat SPX</a><a href=\"#\">Automações</a><a href=\"#\">Sobre</a></nav><a class=\"ds-pequeno\" href=\"#\">Falar</a></header>",
+      "css": ".ds-cab{display:flex;align-items:center;gap:1.5rem;height:4.5rem;padding:0 1.5rem;background:#fff;color:#07174F;border-bottom:1px solid #E2E6F3;font-family:Inter,sans-serif}.ds-logo{font-size:1.25rem;letter-spacing:-.02em}.ds-relogio{min-width:3.4em;padding-left:.875rem;border-left:1px solid currentColor;font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums;opacity:.85}.ds-cab nav{display:flex;gap:.25rem;margin-left:auto}.ds-cab nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .75rem;border-radius:999px;font-size:.9375rem;font-weight:500;color:inherit;text-decoration:none;transition:background-color .2s ease-out}.ds-cab nav a:hover{background:rgb(0 31 218 / .08)}.ds-cab nav a[aria-current=page]{font-weight:700}.ds-pequeno{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.125rem;border-radius:999px;background:#1EC737;color:#07174F;font-size:.9375rem;font-weight:700;text-decoration:none}.ds-cab a:focus-visible{outline:2px solid #001FDA;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A noite que amanhece",
+    "overview": "A página inicial é um dia inteiro e a rolagem é o relógio. Abre às 23:04, a hora em que o cliente da empresa escreve e ninguém responde; a espera é medida na tela; o céu clareia até as 08:00; a manhã mostra o que a equipe encontra; as dobras seguintes passam pelo dia (09:30, 11:00, 13:30, 15:30, 17:00, 18:00) e o relógio do cabeçalho volta às 23:04 no rodapé. Cada dobra declara a própria hora (`data-hora`), e `lib/site/dia.ts` costura as horas à posição de rolagem, sem nunca andar para trás.\n\nDuas superfícies fazem o mundo: a noite (Azul Noite descendo a Azul Profundo, madrugada e aurora em camadas) e o dia (branco, com o Chão azulado `#F4F6FD` em faixas alternadas). A tinta é uma só, o Azul Profundo, em todo texto sobre claro. A prova do produto não é depoimento: é a própria página. O visitante escreve o que a empresa vende e uma IA monta e conduz o atendimento ali, numa tela acesa dentro da capa; as páginas de oferta mostram cada produto como interface (conversa anotada, ligação, cobrança, ata).\n\nInter em frase leve (300) com o fecho em negrito (700) é a voz tipográfica. As formas do símbolo da marca, cortadas pelo quadro, e a estrela de quatro pontas são o ornamento; os mascotes e as pessoas aparecem recortados sobre a forma. O movimento é de rolagem: o peso da letra, o céu, a régua e as cenas presas andam com a posição da página, e tudo tem um estado de repouso com tudo à vista.",
+    "keyCharacteristics": [
+      "A rolagem é o tempo; cada dobra tem hora, e o relógio do cabeçalho a mostra.",
+      "Cenas presas (`position: sticky`) só com script e movimento permitido; sem isso a página é estática e completa.",
+      "Título leve com fecho em negrito que ganha peso palavra a palavra.",
+      "Cantos grandes (1.75rem em quadros, 2rem na tela da conversa) e pílula em tudo que se toca.",
+      "Profundidade por sombra longa e baixa em peças-interface; faixas e quadros são chapados.",
+      "Verde só em ação e confirmação."
+    ],
+    "rules": [
+      {
+        "name": "The Green Is Action Rule",
+        "body": "Verde Pulso aparece em ação e confirmação: o botão de chamar, o selo de combinado, o passo aprovado. Não é texto, não é fundo de seção, não entra no céu. Enquanto uma ação não está pronta (agenda sem dia e horário), o botão vira Chão com texto Tinta 2 (`.chamar--espera`).",
+        "section": "colors"
+      },
+      {
+        "name": "The Night Is Blue Rule",
+        "body": "A noite é azul-marinho (Noite, Profundo, madrugada e aurora), nunca preta nem cinza. A luz do amanhecer chega ao branco do dia; não há segunda cor de destaque no céu.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ring Follows The Surface Rule",
+        "body": "Anel de foco de 2px com 3px de afastamento: Azul Pulso sobre claro, branco sobre noite, sobre Azul Profundo, sobre o cabeçalho de noite e sobre o fecho. Campos de texto trocam o anel pela borda (Pulso sobre claro, branca sobre noite).",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Phrase, Bold Close Rule",
+        "body": "Todo título é leve e fecha em negrito. O negrito é o fecho da frase, não a frase inteira.",
+        "section": "typography"
+      },
+      {
+        "name": "The Reserved Width Rule",
+        "body": "Cada palavra que ganha peso reserva a largura do negrito (`.peso::after`, invisível), então nada muda de lugar enquanto o peso cresce.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Todo número que muda ou se compara (relógio, cronômetro da espera, hora da fala, horário da agenda, endereço) usa `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stepped Weight Rule",
+        "body": "O peso sobe em degraus, nunca contínuo: cada peso por tamanho custa uma versão da fonte. Na capa são nove degraus de 50 (300 a 700) em `steps` temporizados; nos demais títulos, quatro degraus (300, 400, 500, 600, 700, ligados à rolagem por `animation-timeline: view()`, só onde o navegador a conhece). `lib/site/pesos.ts` monta as versões antes da rolagem.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lit Screen Rule",
+        "body": "Só o que é interface (tela, janela, papel de cobrança, agenda) tem sombra. Faixa, quadro de texto e medição ficam chapados.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Soft Shadow Rule",
+        "body": "Toda sombra é difusa e de espalhamento negativo. Nenhuma sombra dura deslocada.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** dar a cada dobra da página inicial uma hora (`data-hora`) e deixar o relógio do cabeçalho segui-la; 23:04 abre e fecha o dia.",
+      "**Do** escrever primeiro o estado de repouso, com tudo à vista, e só então a cena presa (`.noite[data-vivo]`, `@supports (animation-timeline: view())`, `prefers-reduced-motion: no-preference`).",
+      "**Do** usar Verde Pulso só em ação e confirmação, com rótulo em Azul Profundo, e dar um botão a cada dobra com a mensagem do assunto dela.",
+      "**Do** fechar todo título em negrito, reservando a largura do negrito em cada palavra que ganha peso.",
+      "**Do** usar algarismo tabular em todo número que muda.",
+      "**Do** escrever o estado de uma conversa em frase (\"combinado\", \"IA atendendo\"), no balão ou no selo.",
+      "**Do** dar à peça-interface a sombra longa, baixa e difusa; e deixar faixas e quadros chapados.",
+      "**Do** pausar animação infinita com a dobra fora da tela (`[data-fora]`).",
+      "**Do** manter a prova anônima e em ordem de grandeza, lida de `lib/site/prova.ts`; o que depende de autorização fica fora da página até a autorização chegar.",
+      "**Do** manter alvos de toque de pelo menos 2.75rem."
+    ],
+    "donts": [
+      "**Don't** usar Verde Pulso como texto, borda, fundo de seção ou enfeite.",
+      "**Don't** usar Azul Horizonte como texto sobre claro: ali ele some.",
+      "**Don't** introduzir segunda família, monoespaçada ou serifa.",
+      "**Don't** pôr sombra dura deslocada, nem sombra em faixa ou quadro de texto em repouso.",
+      "**Don't** mudar o peso da letra de forma contínua: sempre em degraus.",
+      "**Don't** deixar o fundo atrás da barra de rolagem branco enquanto é noite na página.",
+      "**Don't** colocar nome, logotipo ou depoimento de cliente sem autorização escrita.",
+      "**Don't** aplicar este sistema em `/login`, `/checkout`, `/admin` e `/redefinir-senha`.",
+      "**Don't** esconder conteúdo atrás do movimento: sem script ou com \"reduzir movimento\", tudo está à vista."
+    ]
+  }
+}

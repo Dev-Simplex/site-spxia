@@ -9,6 +9,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
+    ...['chat-spx', 'voxia', 'automacoes', 'consultoria', 'sobre'].map((rota) => ({
+      url: `${base}/${rota}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+    {
+      url: `${base}/diagnostico`,
+      changeFrequency: 'yearly' as const,
+      priority: 0.6,
+    },
     {
       url: `${base}/privacidade`,
       changeFrequency: 'yearly',

@@ -5,9 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Logo } from '@/components/logo'
-import { LanguageSwitcher } from '@/components/language-switcher'
-import { Footer } from '@/components/sections/footer'
+import { Casca } from '@/components/site/casca'
 import { reveal } from '@/components/ui/motion-kit'
 import { useI18n } from '@/lib/i18n/context'
 
@@ -35,12 +33,9 @@ export function LegalShell({ title, titleEn, intro, introEn, updatedAt, updatedA
   const english = locale === 'en'
   const reduceMotion = useReducedMotion()
   return (
-    <div className="min-h-screen bg-background">
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-6 sm:px-8">
-        <Link href="/" aria-label={english ? 'Back to home' : 'Voltar ao início'}><Logo height={30} /></Link>
-        <LanguageSwitcher />
-      </header>
-      <main className="mx-auto max-w-6xl px-5 pb-20 pt-6 sm:px-8">
+    <Casca>
+      <div className="bg-background">
+      <div className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8">
         <motion.header {...reveal()} initial={reduceMotion ? false : { opacity: 0, y: 16 }} className="motion-reduce:!opacity-100 motion-reduce:!transform-none relative isolate mb-10 overflow-hidden rounded-[2rem] bg-surface px-6 py-10 sm:p-12">
           <Image src="/images/formas/simbolo-verde.svg" alt="" width={734} height={691} sizes="240px" className="pointer-events-none absolute -right-28 -top-28 -z-10 w-64 opacity-20" />
           <Link href="/" className="inline-flex items-center gap-2 py-2 text-sm text-primary hover:underline">
@@ -54,7 +49,7 @@ export function LegalShell({ title, titleEn, intro, introEn, updatedAt, updatedA
         </motion.header>
         <div className="grid items-start gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
           {toc && toc.length > 0 && (
-            <nav aria-label={english ? 'Document contents' : 'Índice do documento'} className="rounded-3xl border border-border bg-surface p-6 lg:sticky lg:top-8">
+            <nav aria-label={english ? 'Document contents' : 'Índice do documento'} className="rounded-3xl border border-border bg-surface p-6 lg:sticky lg:top-28">
               <details open>
                 <summary className="cursor-pointer text-base font-semibold text-foreground">{english ? 'Contents' : 'Índice'}</summary>
                 <ol className="mt-5 space-y-3">
@@ -74,9 +69,9 @@ export function LegalShell({ title, titleEn, intro, introEn, updatedAt, updatedA
             {english ? childrenEn : children}
           </div>
         </div>
-      </main>
-      <Footer />
-    </div>
+      </div>
+      </div>
+    </Casca>
   )
 }
 
@@ -90,7 +85,7 @@ interface LegalSectionProps {
 export function LegalSection({ number, title, id, children }: LegalSectionProps) {
   const reduceMotion = useReducedMotion()
   return (
-    <motion.section {...reveal()} initial={reduceMotion ? false : { opacity: 0, y: 16 }} id={id} className="motion-reduce:!opacity-100 motion-reduce:!transform-none scroll-mt-8 border-t border-border pt-8">
+    <motion.section {...reveal()} initial={reduceMotion ? false : { opacity: 0, y: 16 }} id={id} className="motion-reduce:!opacity-100 motion-reduce:!transform-none scroll-mt-28 border-t border-border pt-8">
       <h2 className="flex items-start gap-3 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
         <span className="mt-1 text-sm font-medium text-primary">{number}</span>{title}
       </h2>

@@ -1,0 +1,820 @@
+/*
+ * As páginas das ofertas em que a IA atende: /chat-spx (WhatsApp e Instagram) e /voxia (telefone).
+ * Usa a base da marca (marca.css) e as peças da página inicial (inicio.css, conversa.css).
+ * Tudo aqui começa por chat- ou voz-.
+ */
+
+/* ================= Chat SPX ================= */
+
+/* ---------- O que ela faz: uma conversa de exemplo anotada ---------- */
+
+.chat-anotada {
+  position: relative;
+  /* A forma atrás da janela passa do quadro. Clip corta sem criar rolagem: a janela continua presa à tela. */
+  overflow: clip;
+}
+
+.chat-anotada__legenda {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--tinta-2);
+  text-wrap: balance;
+}
+
+.chat-anotada__texto > .chat-anotada__legenda {
+  margin-top: 1rem;
+}
+
+.chat-notas {
+  display: grid;
+  gap: clamp(3.25rem, 9vw, 5rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* Em repouso cada anotação traz o seu trecho da conversa: no celular logo abaixo, em tela larga ao lado. */
+.chat-nota {
+  display: grid;
+  gap: 1.375rem;
+}
+
+.chat-nota__titulo {
+  font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.chat-nota .apoio {
+  max-width: 30em;
+  margin-top: 0.625rem;
+}
+
+.chat-nota__troca {
+  width: 100%;
+  max-width: 27rem;
+}
+
+@media (min-width: 720px) {
+  .chat-nota {
+    grid-template-columns: minmax(0, 1fr) min(27rem, 46%);
+    column-gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: start;
+  }
+}
+
+/* As peças de uma troca. As falas e o combinado vêm de conversa.css. */
+
+.chat-troca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+/* Um registro da conversa: o dia, quem entrou, para quem ela foi. */
+.chat-aviso {
+  align-self: center;
+  max-width: 100%;
+  padding: 0.3125rem 0.75rem 0.375rem;
+  border-radius: 1rem;
+  background: var(--chao);
+  color: var(--tinta-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* O áudio que o cliente mandou: botão, onda e duração; a hora fica no canto, como nas outras falas. */
+.chat-audio {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 0.6875rem;
+  width: min(86%, 16.5rem);
+  padding-bottom: 0.5625rem;
+}
+
+.chat-audio__tocar {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--pulso);
+  color: #fff;
+}
+
+.chat-audio__tocar svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  /* O triângulo pesa para a esquerda: um passo para a direita centra o olho. */
+  margin-left: 0.125rem;
+  fill: currentColor;
+}
+
+.chat-audio__onda {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 1.5rem;
+}
+
+.chat-audio__onda i {
+  flex: 1;
+  min-height: 3px;
+  border-radius: 999px;
+  background: #8690b5;
+}
+
+.chat-audio__tempo {
+  font-size: 0.75rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-2);
+}
+
+/* O que a IA deixou anotado para a equipe: fica do lado dela, em azul claro, e o cliente não vê. */
+.chat-anotado {
+  align-self: flex-end;
+  width: min(86%, 19rem);
+  padding: 0.75rem 0.9375rem 0.8125rem;
+  border-radius: 1.25rem;
+  border-bottom-right-radius: 0.375rem;
+  background: var(--sobre-pulso);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.chat-anotado > p {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--pulso);
+}
+
+.chat-anotado ul {
+  display: grid;
+  gap: 0.3125rem;
+  margin-top: 0.4375rem;
+}
+
+.chat-anotado li {
+  display: grid;
+  grid-template-columns: 0.75rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.chat-anotado li svg {
+  width: 0.75rem;
+  margin-top: 0.3em;
+  color: var(--pulso);
+}
+
+/*
+ * A janela presa. Só existe em tela larga, com script e com movimento (abaixo); fora disso quem
+ * mostra a conversa são as anotações. Quem decide é o CSS: a página já chega no desenho certo,
+ * sem trocar de forma quando o script acorda.
+ */
+
+.chat-anotada__janela {
+  display: none;
+}
+
+.chat-anotada__forma {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 215%;
+  max-width: none;
+  height: auto;
+  transform: translate(-38%, -50%);
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* A tela sobre o branco: a sombra é a da janela da manhã, e a altura é fixa para a conversa crescer por dentro. */
+.chat-fio {
+  height: min(40rem, 100svh - var(--cabecalho) - 11rem);
+  min-height: 0;
+  max-height: none;
+  border: 1px solid var(--fio);
+  box-shadow:
+    0 50px 80px -48px rgb(7 23 79 / 0.45),
+    0 18px 36px -24px rgb(7 23 79 / 0.22);
+}
+
+/*
+ * A conversa não rola por dentro (a roda do mouse é da página): o fim dela é que fica à vista,
+ * e o começo some aos poucos debaixo do nome.
+ */
+.chat-fio .tela__falas {
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 1rem);
+  -webkit-mask-image: linear-gradient(transparent, #000 1rem);
+}
+
+.chat-fio .tela__rolo {
+  gap: 1rem;
+}
+
+.chat-fio .chat-troca {
+  transition: opacity 0.3s ease-out;
+}
+
+.chat-fio .chat-troca:not([data-agora]) {
+  opacity: 0.45;
+}
+
+.chat-anotada__janela .chat-anotada__legenda {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+@media (min-width: 1000px) and (min-height: 40rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .chat-anotada .chat-anotada__grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 27rem;
+    column-gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  /* O respiro no pé segura a janela presa até a última anotação passar da linha. */
+  .chat-anotada .chat-anotada__texto {
+    padding-bottom: clamp(6rem, 30svh, 20rem);
+  }
+
+  .chat-anotada .chat-anotada__texto > .chat-anotada__legenda {
+    display: none;
+  }
+
+  .chat-anotada .chat-notas {
+    display: block;
+    max-width: 34rem;
+  }
+
+  .chat-anotada .chat-nota {
+    display: block;
+  }
+
+  .chat-anotada .chat-nota + .chat-nota {
+    margin-top: clamp(7rem, 24svh, 15rem);
+  }
+
+  /* O trecho de cada anotação continua na página para quem lê por leitor de tela; quem vê, vê a janela. */
+  .chat-anotada .chat-nota__troca {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Escondido, o trecho não tem por que chegar com a rolagem. */
+  .chat-anotada .chat-nota__troca .chat-troca > * {
+    animation: none;
+  }
+
+  .chat-anotada .chat-anotada__janela {
+    position: sticky;
+    top: calc(var(--cabecalho) + 1.5rem);
+    display: block;
+  }
+
+  /* O título da anotação termina de ganhar peso na linha em que a conversa dela acende. */
+  @supports (animation-timeline: view()) {
+    .chat-anotada .chat-nota__titulo .peso > span {
+      animation-range: entry 100% cover 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Fora da janela presa as falas não entram por tempo: chegam com a rolagem, ou já estão no lugar. */
+  .chat-nota__troca .fala,
+  .chat-nota__troca .combinado {
+    animation: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    .chat-nota__troca .chat-troca > * {
+      animation: chat-chega linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+
+  /* Na janela presa as peças de uma troca chegam uma depois da outra. */
+  .chat-fio .chat-aviso,
+  .chat-fio .chat-anotado {
+    animation: fala-entra 0.45s var(--saida) both;
+  }
+
+  .chat-fio .chat-troca > * {
+    animation-delay: calc(var(--k, 0) * 110ms);
+  }
+}
+
+@keyframes chat-chega {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+/* ---------- A demonstração ao vivo: uma faixa de noite ---------- */
+
+.chat-demo {
+  --chat-demo-pe: clamp(3.75rem, 6.5vw, 6.5rem);
+  position: relative;
+  overflow: clip;
+}
+
+/* Três estrelas no respiro da faixa, acima e abaixo do conteúdo. */
+.chat-demo__estrela {
+  position: absolute;
+  color: var(--horizonte);
+  pointer-events: none;
+}
+
+.chat-demo__estrela--a {
+  top: calc(var(--chat-demo-pe) * 0.34);
+  left: 7%;
+  width: clamp(0.75rem, 1.3vw, 1.125rem);
+}
+
+.chat-demo__estrela--b {
+  top: calc(var(--chat-demo-pe) * 0.22);
+  right: 11%;
+  width: clamp(1.125rem, 2.1vw, 1.875rem);
+}
+
+.chat-demo__estrela--c {
+  bottom: calc(var(--chat-demo-pe) * 0.36);
+  left: 41%;
+  width: clamp(0.625rem, 1vw, 0.875rem);
+  color: #fff;
+  opacity: 0.55;
+}
+
+/* ---------- O que ela não faz ---------- */
+
+.chat-limites {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* A forma do símbolo no canto, cortada pela dobra: no celular à direita do texto, em tela larga debaixo do título. */
+.chat-limites::before {
+  content: '';
+  position: absolute;
+  right: -34%;
+  bottom: -16%;
+  z-index: -1;
+  width: 88%;
+  aspect-ratio: 734 / 691;
+  background: var(--pulso);
+  opacity: 0.05;
+  mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+  -webkit-mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+}
+
+.chat-limites__lista {
+  display: grid;
+  gap: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.chat-limite__frase {
+  font-size: clamp(1.625rem, 1.1rem + 1.9vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+}
+
+.chat-limite p {
+  max-width: 30em;
+  margin-top: 0.75rem;
+  font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+@media (min-width: 1000px) {
+  .chat-limites::before {
+    left: -14%;
+    right: auto;
+    bottom: -34%;
+    width: min(46rem, 110%);
+  }
+
+  .chat-limites__grade {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    /* Lado a lado, o primeiro limite senta na linha de base do título. */
+    align-items: baseline;
+  }
+
+  .chat-limites .chat-limites__grade > .chat-limites__lista {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Onde ela trabalha: uma linha só ---------- */
+
+.chat-onde__tira {
+  --chat-vao: 2rem;
+  display: grid;
+  gap: var(--chat-vao);
+}
+
+.chat-parada {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.chat-parada > svg {
+  position: absolute;
+  left: 0;
+  top: 0.1875rem;
+  width: 1.25rem;
+  color: var(--pulso);
+}
+
+/* O trecho da linha que liga esta parada à próxima. */
+.chat-parada:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: calc(0.625rem - 1px);
+  top: 1.875rem;
+  bottom: calc(-1 * var(--chat-vao) - 0.0625rem);
+  width: 2px;
+  border-radius: 999px;
+  background: rgb(0 31 218 / 0.2);
+}
+
+.chat-parada h3 {
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.chat-parada p {
+  max-width: 26em;
+  margin-top: 0.375rem;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+@media (min-width: 900px) {
+  .chat-onde__tira {
+    --chat-vao: clamp(1.5rem, 3vw, 3rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .chat-parada {
+    padding: 2.75rem 0 0;
+  }
+
+  .chat-parada > svg {
+    top: 0;
+  }
+
+  .chat-parada:not(:last-child)::before {
+    left: 2rem;
+    right: calc(0.75rem - var(--chat-vao));
+    top: calc(0.6875rem - 1px);
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+}
+
+/* ================= VoxIA ================= */
+
+/* ---------- Como é uma ligação: a tela de uma ligação de exemplo ---------- */
+
+.voz-ligacao {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* A forma do símbolo por trás da tela, cortada pela faixa. */
+.voz-ligacao::before {
+  content: '';
+  position: absolute;
+  right: -18%;
+  bottom: -52%;
+  z-index: -1;
+  width: min(66rem, 135%);
+  aspect-ratio: 734 / 691;
+  background: var(--pulso);
+  opacity: 0.26;
+  mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+  -webkit-mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+}
+
+/* Sem overflow aqui: a linha do tempo mede a rolagem pela página, e uma caixa que corta viraria a régua dela. */
+.voz-tela {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--canto);
+  background: var(--noite);
+  box-shadow: 0 50px 80px -44px rgb(1 5 24 / 0.9);
+}
+
+.voz-tela__topo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9375rem clamp(1.125rem, 2.6vw, 2rem);
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.voz-tela__rosto {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--pulso);
+  color: #fff;
+}
+
+.voz-tela__rosto svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.voz-tela__nome {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.voz-tela__estado {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--sobre-profundo);
+}
+
+.voz-tela__estado i {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--horizonte);
+}
+
+.voz-tela__legenda {
+  margin-left: auto;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-align: right;
+  color: var(--sobre-profundo);
+}
+
+/* A linha do tempo da ligação. No celular os passos descem; em tela larga correm da esquerda para a direita. */
+.voz-linha {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.125rem, 2.6vw, 2rem) clamp(1.75rem, 4vw, 3rem);
+  isolation: isolate;
+}
+
+.voz-passo {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.voz-passo--fala {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.voz-passo p {
+  max-width: 19em;
+  font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+  line-height: 1.32;
+  letter-spacing: -0.014em;
+}
+
+.voz-passo__marca {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #1a2a68;
+  color: #fff;
+}
+
+.voz-passo__marca svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.voz-passo__marca--feito {
+  background: var(--verde);
+  color: var(--profundo);
+}
+
+/* As duas vozes da ligação: o cliente em branco, a VoxIA em Azul Horizonte. O ponto é a pausa entre uma fala e outra. */
+.voz-onda {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 5.5rem;
+}
+
+.voz-onda i {
+  flex: 1;
+  min-height: 3px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.voz-onda i[data-quem='voxia'] {
+  background: var(--horizonte);
+}
+
+.voz-onda i[data-quem='pausa'] {
+  background: rgb(255 255 255 / 0.32);
+}
+
+.voz-passo .voz-vozes {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  color: var(--sobre-profundo);
+}
+
+.voz-vozes span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+}
+
+.voz-vozes span::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.voz-vozes span:last-child::before {
+  background: var(--horizonte);
+}
+
+@media (min-width: 900px) {
+  .voz-linha {
+    --voz-cena: 7rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 2.3fr) minmax(0, 1fr);
+    gap: 0 clamp(1.5rem, 3.4vw, 3.5rem);
+    align-items: start;
+  }
+
+  /* O eixo da ligação: passa pelo meio da cena de cada passo, por trás das marcas e da onda. */
+  .voz-linha::before {
+    content: '';
+    position: absolute;
+    left: clamp(1.125rem, 2.6vw, 2rem);
+    right: clamp(1.125rem, 2.6vw, 2rem);
+    top: calc(clamp(1.75rem, 4vw, 3rem) + var(--voz-cena) / 2);
+    z-index: -1;
+    height: 1px;
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  .voz-passo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--voz-cena) auto;
+    gap: 1.125rem;
+  }
+
+  .voz-passo--fala {
+    grid-template-rows: var(--voz-cena) auto auto;
+  }
+
+  .voz-onda {
+    height: var(--voz-cena);
+  }
+
+  .voz-passo .voz-vozes {
+    margin-top: -0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .voz-onda i {
+    animation: voz-pulsa 1.15s ease-in-out infinite;
+  }
+
+  .voz-onda i[data-quem='pausa'] {
+    animation: none;
+  }
+
+  /* A onda só se mexe quando está à vista. */
+  .voz-ligacao[data-fora] .voz-onda i {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* No celular cada passo chega com a rolagem. */
+    @media (max-width: 899px) {
+      .voz-passo {
+        animation: voz-chega linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 22%;
+      }
+    }
+
+    /* Em tela larga a rolagem desenha a ligação da esquerda para a direita, antes de a tela chegar ao meio. */
+    @media (min-width: 900px) {
+      .voz-linha {
+        /* A máscara é mais larga que a linha e desliza: a frente do desenho é um esfumado, não um corte. */
+        mask-image: linear-gradient(90deg, #000 50%, transparent 57%);
+        mask-size: 240% 100%;
+        mask-repeat: no-repeat;
+        -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 57%);
+        -webkit-mask-size: 240% 100%;
+        -webkit-mask-repeat: no-repeat;
+        animation: voz-varre linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 34%;
+      }
+    }
+  }
+}
+
+@keyframes voz-pulsa {
+  50% {
+    transform: scaleY(0.42);
+  }
+}
+
+@keyframes voz-chega {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes voz-varre {
+  from {
+    mask-position: 100% 0;
+    -webkit-mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0% 0;
+    -webkit-mask-position: 0% 0;
+  }
+}
+
+/* ---------- Para quem é ---------- */
+
+.voz-quem {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* A forma do símbolo, cortada pela dobra: no celular só uma ponta à direita, em tela larga ao lado da frase. */
+.voz-quem::before {
+  content: '';
+  position: absolute;
+  right: -48%;
+  top: -18%;
+  z-index: -1;
+  width: 100%;
+  aspect-ratio: 734 / 691;
+  background: var(--pulso);
+  opacity: 0.05;
+  mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+  -webkit-mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+}
+
+@media (min-width: 900px) {
+  .voz-quem::before {
+    right: -12%;
+    top: -34%;
+    width: min(50rem, 105%);
+  }
+}
+
+.voz-quem__frase {
+  max-width: 17em;
+  font-size: clamp(2.125rem, 1rem + 4.4vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+}

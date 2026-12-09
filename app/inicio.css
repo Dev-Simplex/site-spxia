@@ -1,0 +1,1557 @@
+/*
+ * A página inicial: a noite (a capa, a espera medida e o amanhecer, com o céu preso por trás)
+ * e o dia (a mesa da manhã, as medições, as soluções e o começo).
+ *
+ * A noite tem dois estados. Em repouso (sem data-vivo: antes do script, ou quando o visitante
+ * pediu menos movimento) nada fica preso e tudo está à vista. Com data-vivo, que o céu põe na
+ * .noite, a espera e o amanhecer ficam presos na tela e a rolagem faz o tempo passar.
+ */
+
+/* ---------- A noite e o céu ---------- */
+
+.noite {
+  position: relative;
+  isolation: isolate;
+  /* O céu passa por trás do cabeçalho. */
+  margin-top: calc(-1 * var(--cabecalho));
+  /* Em repouso o céu é este fundo, que rola com a página. Ao vivo, a vista presa o cobre. */
+  background: linear-gradient(180deg, #040d33 0, #07174f 55lvh, #0a1f6a 100lvh, #07174f 170lvh);
+  color: #fff;
+}
+
+.ceu {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ceu__vista {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+.noite[data-vivo] .ceu__vista {
+  background: linear-gradient(180deg, #040d33, #07174f 55%, #0a1f6a);
+}
+
+/* As três horas do céu, uma por cima da outra: noite fechada, madrugada e aurora. */
+.ceu__camada,
+.ceu__claro {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.ceu__camada--madrugada {
+  background: linear-gradient(180deg, #061242, #0a2386 52%, #0b2fd0);
+}
+
+.ceu__camada--aurora {
+  background: linear-gradient(180deg, #0b2aa8, #2f6fe0 42%, #57b1d8 76%, #d7edf8);
+}
+
+.ceu__claro {
+  background: #fff;
+}
+
+.noite[data-vivo] .ceu__camada,
+.noite[data-vivo] .ceu__claro {
+  will-change: opacity;
+}
+
+.ceu__estrelas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ceu__lua {
+  position: absolute;
+  top: calc(var(--cabecalho) + clamp(0.125rem, 2.4vh, 1.75rem));
+  right: max(1.25rem, calc((100vw - 80rem) / 2 - 6.5rem));
+  width: clamp(1.625rem, 1.1rem + 2vw, 3.25rem);
+  height: auto;
+  will-change: transform;
+}
+
+.ceu__lua-sombra {
+  fill: rgb(255 255 255 / 0.08);
+}
+
+.ceu__lua-luz {
+  fill: #f3f6ff;
+}
+
+/*
+ * Sem céu sobrando ao lado da coluna, a lua presa passaria por cima do texto que rola: ela
+ * fica na capa e sai com ela.
+ */
+@media (max-width: 1535px) {
+  .ceu__lua {
+    display: none;
+  }
+
+  .capa {
+    position: relative;
+    /* A lua cabe na faixa entre o cabeçalho e o conteúdo, com folga em cima e embaixo. */
+    --lua: min(clamp(1.625rem, 1.1rem + 2vw, 3.25rem), var(--capa-alto) - 0.625rem);
+  }
+
+  .capa::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--cabecalho) + (var(--capa-alto) - var(--lua)) / 2);
+    right: clamp(1.25rem, 4vw, 2.5rem);
+    width: var(--lua);
+    aspect-ratio: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3Cmask id='f'%3E%3Crect width='48' height='48' fill='%23fff'/%3E%3Ccircle cx='31.5' cy='17.5' r='17'/%3E%3C/mask%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='19' fill='%23fff' fill-opacity='.08'/%3E%3Ccircle cx='24' cy='24' r='19' fill='%23f3f6ff' mask='url(%23f)'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+  }
+}
+
+/* Em notebook baixo não sobra faixa acima da tela da conversa: a noite fica sem lua. */
+@media (min-width: 1000px) and (max-width: 1535px) and (max-height: 44rem) {
+  .capa::before {
+    display: none;
+  }
+}
+
+/* O sol é o símbolo da marca. Fora do amanhecer ele mora longe da tela (ver ceu.tsx). */
+.ceu__sol {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- 23:04: a capa ---------- */
+
+.capa {
+  /* O respiro entre o cabeçalho e o conteúdo. */
+  --capa-alto: clamp(1.25rem, 5.5vh, 4.5rem);
+  /* O respiro do pé. O botão que aparece depois da conversa mora nele, por isso o mínimo. */
+  --capa-pe: clamp(4.75rem, 8vh, 6rem);
+  padding-top: calc(var(--cabecalho) + var(--capa-alto));
+  padding-bottom: var(--capa-pe);
+}
+
+.capa__grade {
+  display: grid;
+  /* A coluna tem a largura da tela, não a do conteúdo: a linha de ramos desliza dentro dela. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  /* Cada coluna começa no alto: a tela da conversa não empurra o texto ao lado. */
+  align-items: start;
+}
+
+/* Na capa o botão ocupa o respiro do pé, sem lugar próprio: a capa tem a mesma altura do começo ao fim. */
+.capa .palco__quero {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+.capa .apoio {
+  margin-top: clamp(0.75rem, 2.2vh, 1.5rem);
+  color: var(--sobre-profundo);
+}
+
+.capa__apoio {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .capa__apoio {
+    display: block;
+  }
+
+  .capa__apoio--curto {
+    display: none;
+  }
+}
+
+@media (min-width: 1000px) {
+  /* O respiro do alto e o título acompanham a altura da tela: num notebook baixo, a pergunta e
+     os ramos continuam na primeira tela. */
+  .capa {
+    --capa-alto: clamp(1.25rem, 18vh - 5rem, 8rem);
+    --lua: min(clamp(1.625rem, 1.1rem + 2vw, 3.25rem), var(--capa-alto) - 1.5rem);
+    min-height: 100svh;
+  }
+
+  .capa .titulo--capa {
+    font-size: min(clamp(2.125rem, 0.9rem + 3.9vw, 4.5rem), max(2.5rem, 8.4vh));
+  }
+
+  .capa__grade {
+    grid-template-columns: minmax(0, 1fr) 27rem;
+  }
+
+  /* Ao lado do título, a tela e a legenda cabem na primeira tela: o que sobra da altura, tirados o
+     cabeçalho, os respiros e as três linhas da legenda. Em coluna única vale a altura geral. */
+  .capa .palco {
+    --tela-alta: clamp(22rem, 100svh - var(--cabecalho) - var(--capa-alto) - var(--capa-pe) - 5.5rem, 36rem);
+  }
+}
+
+/* ---------- 23:04 a 23:12: a espera ---------- */
+
+.espera {
+  padding-block: clamp(3.5rem, 9vh, 6rem);
+}
+
+.espera__grade {
+  display: grid;
+  gap: clamp(1.125rem, 4.4vh, 3.25rem) clamp(2rem, 5vw, 5.5rem);
+}
+
+/* O que anda com a rolagem. Só é uma caixa quando fica presa sozinha (tela estreita, ao vivo). */
+.espera__vivo {
+  display: contents;
+}
+
+.espera__cabeca .apoio {
+  margin-top: clamp(0.75rem, 2vh, 1.25rem);
+  color: var(--sobre-profundo);
+}
+
+/* A mensagem do cliente e a resposta, do tamanho de uma conversa de verdade. */
+.espera__cena {
+  display: grid;
+  gap: 0.625rem;
+  align-content: start;
+}
+
+.espera__cena .fala {
+  max-width: min(100%, 27rem);
+  padding: 0.75rem 1.0625rem 0.8125rem;
+  font-size: clamp(0.9375rem, 0.9rem + 0.4vw, 1.125rem);
+  animation: none;
+}
+
+.espera__cena .fala--cliente {
+  justify-self: start;
+  color: var(--tinta);
+}
+
+/* A resposta e os três pontos ocupam o mesmo lugar: nada se mexe quando um dá a vez ao outro. */
+.espera__resposta,
+.espera__digitando {
+  grid-area: 2 / 1;
+  justify-self: end;
+  align-self: start;
+}
+
+.espera__digitando {
+  display: none;
+}
+
+/* O cronômetro só existe com a rolagem: em repouso a régua já diz tudo. */
+.espera__ha {
+  display: none;
+}
+
+.regua__trilhos {
+  display: grid;
+  gap: clamp(0.625rem, 2.4vh, 1.5rem);
+}
+
+.raia__rotulo {
+  font-size: clamp(0.9375rem, 0.9rem + 0.4vw, 1.25rem);
+  line-height: 1.3;
+  color: var(--sobre-profundo);
+  text-wrap: balance;
+}
+
+.raia__rotulo strong {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* O rótulo de cada raia fica do lado em que a janela dela está. */
+.raia--pessoa .raia__rotulo {
+  text-align: right;
+}
+
+.raia__trilho {
+  position: relative;
+  height: clamp(2.25rem, 5.6vh, 3.5rem);
+  margin-top: 0.375rem;
+}
+
+.raia__trilho::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: rgb(255 255 255 / 0.22);
+}
+
+/* A janela em que a resposta chega, do menor ao maior mês medido. */
+.raia__janela {
+  position: absolute;
+  inset-block: 0;
+  left: var(--de);
+  width: calc(var(--ate) - var(--de));
+  border-radius: 0.625rem;
+  transition:
+    background-color 0.3s ease-out,
+    box-shadow 0.3s ease-out;
+}
+
+.raia--ia .raia__janela {
+  background: rgb(87 177 216 / 0.34);
+  box-shadow: inset 0 0 0 1px var(--horizonte);
+}
+
+.raia--pessoa .raia__janela {
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
+}
+
+/* A espera: uma linha que cresce da mensagem do cliente até a resposta. */
+.raia__espera {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--ate);
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: #fff;
+  transform-origin: 0 50%;
+}
+
+.raia__estrela {
+  position: absolute;
+  left: var(--ate);
+  top: 50%;
+  width: clamp(1.375rem, 1.1rem + 0.6vw, 1.875rem);
+  aspect-ratio: 1;
+  color: #fff;
+  translate: -50% -50%;
+}
+
+.raia__estrela svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.regua__eixo {
+  position: relative;
+  height: 1.5rem;
+  margin-top: 0.625rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--sobre-profundo);
+}
+
+.regua__marca {
+  position: absolute;
+  left: calc(var(--i) * 100%);
+  top: 0.375rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* A primeira e a última marca encostam nas pontas da régua. */
+.regua__marca:nth-child(2) {
+  transform: none;
+}
+
+.regua__marca:last-child {
+  transform: translateX(-100%);
+}
+
+.regua__agora {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: -0.375rem;
+  width: 1px;
+  height: 0.5rem;
+  background: #fff;
+}
+
+@media (min-width: 1000px) {
+  .espera__grade {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      'cabeca cena'
+      'ha ha'
+      'regua regua';
+    align-items: center;
+  }
+
+  .espera__cabeca {
+    grid-area: cabeca;
+  }
+
+  .espera__cena {
+    grid-area: cena;
+  }
+
+  .espera__ha {
+    grid-area: ha;
+  }
+
+  .regua {
+    grid-area: regua;
+  }
+}
+
+/*
+ * Ao vivo a espera fica presa e a rolagem faz o tempo passar. Só vale com altura para o palco
+ * caber: numa tela mais baixa que isso (celular deitado) a régua fica em repouso, inteira.
+ */
+@media (max-width: 999px) and (min-height: 31.5rem), (min-width: 1000px) and (min-height: 38.75rem) {
+  .noite[data-vivo] .espera__ha {
+    display: block;
+    font-size: clamp(1.0625rem, 0.6rem + 2.7vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--sobre-profundo);
+  }
+
+  .noite[data-vivo] .espera__resposta {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+    transition:
+      opacity 0.3s var(--saida),
+      transform 0.3s var(--saida);
+  }
+
+  .noite[data-vivo] .espera[data-ia-respondeu] .espera__resposta {
+    opacity: 1;
+    transform: none;
+  }
+
+  .noite[data-vivo] .espera[data-ia]:not([data-ia-respondeu]) .espera__digitando {
+    display: inline-flex;
+  }
+
+  /* Enquanto a espera não chega à janela, ela é só o contorno. */
+  .noite[data-vivo] .espera:not([data-ia]) .raia--ia .raia__janela,
+  .noite[data-vivo] .espera:not([data-pessoa]) .raia--pessoa .raia__janela {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.26);
+  }
+
+  .noite[data-vivo] .raia__espera {
+    width: 100%;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  .noite[data-vivo] .raia__estrela {
+    left: 0;
+    will-change: transform;
+  }
+
+  .noite[data-vivo] .regua__agora {
+    display: block;
+    will-change: transform;
+  }
+}
+
+/*
+ * A partir de 1000px o palco inteiro fica preso, pelo pé: se ele for mais alto que a tela, é o
+ * título que sobe para fora e a régua, que é o que anda, continua inteira à vista.
+ */
+@media (min-width: 1000px) and (min-height: 38.75rem) {
+  .noite[data-vivo] .espera {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0;
+  }
+
+  /* Em tela baixa o título e os intervalos encolhem com a altura, para o palco caber inteiro. */
+  .noite[data-vivo] .espera .titulo {
+    font-size: min(clamp(2rem, 1rem + 3.3vw, 4rem), max(2.25rem, 7.6vh));
+  }
+
+  .noite[data-vivo] .espera__grade {
+    row-gap: clamp(0.875rem, 8vh - 2.2rem, 3.25rem);
+  }
+
+  .noite[data-vivo] .espera::before {
+    content: '';
+    flex: none;
+    height: 110svh;
+  }
+
+  .noite[data-vivo] .espera__palco {
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    padding-block: calc(var(--cabecalho) + clamp(0.75rem, 3vh, 2rem)) clamp(1rem, 4vh, 3rem);
+  }
+}
+
+/*
+ * Abaixo de 1000px o título e a frase passam e saem; fica preso, logo abaixo do cabeçalho, só o
+ * que anda: a conversa, o cronômetro e a régua. As medidas vêm da menor altura da tela (svh),
+ * para o palco caber com as barras do navegador à vista.
+ */
+@media (max-width: 999px) and (min-height: 31.5rem) {
+  .noite[data-vivo] .espera {
+    padding-bottom: 0;
+  }
+
+  .noite[data-vivo] .espera__grade {
+    display: block;
+  }
+
+  .noite[data-vivo] .espera__grade::after {
+    content: '';
+    display: block;
+    height: 110svh;
+  }
+
+  .noite[data-vivo] .espera__vivo {
+    position: sticky;
+    top: var(--cabecalho);
+    display: grid;
+    align-content: center;
+    gap: clamp(0.875rem, 3.2svh, 2rem);
+    min-height: calc(100svh - var(--cabecalho));
+    padding-block: 0.75rem 1rem;
+  }
+
+  .noite[data-vivo] .raia__trilho {
+    height: clamp(2.25rem, 6svh, 3.25rem);
+  }
+}
+
+@media (max-width: 639px) {
+  /* No celular o cronômetro tem a linha dele: o número não muda de lugar enquanto cresce. */
+  .espera__ha strong {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: clamp(2.125rem, 11vw, 2.75rem);
+    letter-spacing: -0.035em;
+  }
+
+  /* As duas falas deixam margem do lado oposto, como numa conversa. */
+  .espera__cena .fala {
+    max-width: 88%;
+  }
+}
+
+/* ---------- 05:00 a 08:00: o amanhecer ---------- */
+
+/*
+ * Em repouso o amanhecer é uma imagem parada: o céu clareia de cima para baixo, o símbolo da
+ * marca já nasceu e o dia começa em branco, com o título da manhã.
+ */
+.aurora {
+  position: relative;
+  padding: 27rem 0 clamp(3rem, 6vw, 5rem);
+  background: linear-gradient(
+    180deg,
+    rgb(7 23 79 / 0) 0,
+    #0a2386 4rem,
+    #0b2fd0 9rem,
+    #2f6fe0 14rem,
+    #57b1d8 19rem,
+    #d7edf8 22.5rem,
+    #fff 25rem
+  );
+  color: var(--tinta);
+}
+
+.aurora::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 8.5rem;
+  width: min(20rem, 62vw);
+  aspect-ratio: 734 / 691;
+  background: #fff;
+  mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+  -webkit-mask: url('/images/formas/simbolo-azul.svg') center / contain no-repeat;
+  transform: translateX(-50%);
+}
+
+.aurora__cena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  text-align: center;
+}
+
+.aurora__cena--noite,
+.aurora__relogio {
+  display: none;
+}
+
+.aurora__texto {
+  max-width: 36em;
+  margin-top: clamp(0.875rem, 2vh, 1.25rem);
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+.aurora .acoes {
+  justify-content: center;
+  margin-top: clamp(1.25rem, 3.5vh, 2.25rem);
+}
+
+/* Dentro da noite os links e o foco são brancos; no dia que nasce, voltam ao azul. */
+.aurora .seguir {
+  color: var(--pulso);
+}
+
+.mundo .noite .aurora :focus-visible {
+  outline-color: var(--pulso);
+}
+
+/*
+ * Ao vivo o palco fica preso pelo alto e ocupa a mesma caixa da vista do céu: o recorte que o
+ * sol faz no texto (#ceu-recorte) usa as mesmas medidas do desenho do sol.
+ */
+.noite[data-vivo] .aurora {
+  padding: 0;
+  background: none;
+}
+
+.noite[data-vivo] .aurora::before {
+  content: none;
+}
+
+.noite[data-vivo] .aurora::after {
+  content: '';
+  display: block;
+  height: 135svh;
+}
+
+.noite[data-vivo] .aurora__palco {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+}
+
+.noite[data-vivo] .aurora__cena {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  /* O conteúdo se centra na parte da tela que está sempre à vista, abaixo do cabeçalho. */
+  padding-block: var(--cabecalho) calc(100lvh - 100svh);
+}
+
+.noite[data-vivo] .aurora__cena--noite {
+  display: flex;
+  color: #fff;
+}
+
+/* Na cópia da noite só o relógio aparece; o resto guarda o lugar, para as duas cópias baterem. */
+.noite[data-vivo] .aurora__cena--noite .aurora__revela {
+  visibility: hidden;
+}
+
+.noite[data-vivo] .aurora__relogio {
+  display: block;
+  font-size: clamp(3.5rem, 1.75rem + 6.5vw, 6rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.noite[data-vivo] .aurora__titulo {
+  margin-top: clamp(1rem, 2.6vh, 1.75rem);
+}
+
+/* A hora do título é o relógio grande; no texto ela fica só para quem ouve a página. */
+.noite[data-vivo] .aurora__hora {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * O quanto o título e a frase do dia já apareceram, que o céu escreve na cena a cada quadro (ceu.tsx).
+ * Não se herda: só os três blocos que usam recalculam o estilo, e pedem o valor à cena (inherit).
+ */
+@property --mostra {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --mostra-depois {
+  syntax: '*';
+  inherits: false;
+}
+
+.noite[data-vivo] .aurora__cena--dia .aurora__revela {
+  --mostra: inherit;
+  --mostra-depois: inherit;
+  opacity: var(--mostra, 0);
+  transform: translateY(calc((1 - var(--mostra, 0)) * 0.875rem));
+}
+
+.noite[data-vivo] .aurora__cena--dia .aurora__revela--depois {
+  opacity: var(--mostra-depois, 0);
+  transform: translateY(calc((1 - var(--mostra-depois, 0)) * 0.875rem));
+}
+
+.noite[data-vivo] .aurora__cena--dia:not([data-chegou]) .aurora__revela {
+  visibility: hidden;
+}
+
+/* ---------- 08:00: a mesa da manhã ---------- */
+
+.manha {
+  --manha-pe: clamp(4rem, 8vw, 7.5rem);
+  position: relative;
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) var(--manha-pe);
+  /* A forma atrás da pessoa é cortada pelo pé da dobra. */
+  overflow: clip;
+}
+
+/* Ao vivo o amanhecer termina com meia tela em branco: a mesa sobe para dentro dela. */
+.noite[data-vivo] + .manha {
+  margin-top: calc(-1 * clamp(2.5rem, 11vh, 8rem));
+}
+
+.mesa {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  align-items: end;
+}
+
+/* O que a equipe encontra: a conversa da noite de um lado, o resumo e o próximo passo do outro. */
+.janela {
+  border: 1px solid var(--fio);
+  border-radius: var(--canto);
+  background: #fff;
+  box-shadow:
+    0 50px 80px -48px rgb(7 23 79 / 0.45),
+    0 18px 36px -24px rgb(7 23 79 / 0.22);
+  overflow: hidden;
+}
+
+.janela__barra {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem clamp(1rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--fio);
+}
+
+.janela__marca {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--pulso);
+  color: #fff;
+}
+
+.janela__marca svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.janela__barra p {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.janela__agora {
+  margin-left: auto;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-2);
+}
+
+.janela__corpo {
+  display: grid;
+}
+
+.janela__conversa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.janela__conversa .fala {
+  animation: none;
+}
+
+.janela__quem {
+  margin-bottom: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--tinta-2);
+}
+
+.janela__resumo {
+  padding: clamp(1.25rem, 2.4vw, 1.875rem);
+  border-top: 1px solid var(--fio);
+  background: var(--chao);
+}
+
+.janela__resumo h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.janela__resumo ul {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 0.875rem;
+}
+
+.janela__resumo li {
+  display: grid;
+  grid-template-columns: 0.875rem minmax(0, 1fr);
+  gap: 0.625rem;
+  line-height: 1.4;
+}
+
+.janela__resumo li svg {
+  width: 0.875rem;
+  margin-top: 0.3em;
+  color: var(--pulso);
+}
+
+.janela__proximo {
+  margin-top: 1.25rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid #dde2f4;
+}
+
+.janela__proximo p {
+  font-size: 0.875rem;
+  color: var(--tinta-2);
+}
+
+.janela__proximo strong {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.janela__proximo strong span {
+  font-weight: 300;
+}
+
+.janela__proximo .janela__estado {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+  color: var(--tinta);
+}
+
+.janela__estado::before {
+  content: '';
+  flex: none;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--pulso);
+}
+
+.mesa__pessoa {
+  display: none;
+}
+
+/* No celular a janela mostra só o fim da conversa: o resumo é o que importa de manhã. */
+@media (max-width: 759px) {
+  .janela__conversa .fala:nth-last-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (min-width: 760px) {
+  .janela__corpo {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .janela__resumo {
+    border-top: 0;
+    border-left: 1px solid var(--fio);
+  }
+}
+
+/* A pessoa da equipe, recortada sobre a forma da marca, de pé na borda da dobra seguinte. */
+@media (min-width: 1100px) {
+  .mesa {
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 23vw, 21rem);
+    gap: 1rem 0;
+  }
+
+  .mesa__pessoa {
+    position: relative;
+    z-index: 1;
+    display: block;
+    /* Ocupa também a linha da nota de prévia: o pé da foto é sempre o pé da dobra. */
+    grid-area: 1 / 2 / span 2 / auto;
+    margin: 0 0 calc(-1 * var(--manha-pe)) -3.5rem;
+    pointer-events: none;
+  }
+
+  /* A pessoa entra por cima da borda da janela: o resumo guarda distância dela. */
+  .janela__resumo {
+    padding-right: 4.75rem;
+  }
+
+  .mesa__forma {
+    position: absolute;
+    left: 2%;
+    bottom: -12%;
+    z-index: -1;
+    width: 128%;
+    max-width: none;
+    height: auto;
+  }
+
+  .mesa__foto {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- 09:30: as medições ---------- */
+
+.prova__cabeca {
+  display: grid;
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.prova__grade {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.medicao {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.375rem, 2.6vw, 2.25rem);
+  border-radius: var(--canto);
+  background: #fff;
+}
+
+/* A frase de uma medição: rótulo leve e o número em negrito, no mesmo tamanho. */
+.medicao__frase {
+  max-width: 24em;
+  font-size: clamp(1.0625rem, 0.95rem + 0.55vw, 1.375rem);
+  font-weight: 300;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--tinta-2);
+}
+
+.medicao__frase strong {
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+/* Um ponto por conversa. O quadro tem largura múltipla do número de colunas: os pontos saem nítidos. */
+.pontos {
+  position: relative;
+  width: round(down, 100%, calc(var(--colunas) * 1px));
+  aspect-ratio: var(--colunas) / var(--linhas);
+  background: radial-gradient(circle closest-side, #c3cbf4 0 60%, transparent 66%) 0 0 /
+    calc(100% / var(--colunas)) calc(100% / var(--linhas));
+}
+
+.pontos i,
+.pontos b {
+  position: absolute;
+  width: calc(100% / var(--colunas));
+  height: calc(100% / var(--linhas));
+}
+
+/* As conversas com erro: maiores e em Azul Profundo, espalhadas pelo quadro. */
+.pontos i {
+  left: calc(var(--c) * 100% / var(--colunas));
+  top: calc(var(--l) * 100% / var(--linhas));
+  background: radial-gradient(circle closest-side, var(--profundo) 0 90%, transparent 96%);
+}
+
+/* As casas que sobram na última linha não são conversas. */
+.pontos b {
+  right: 0;
+  bottom: 0;
+  width: calc(var(--sobra) * 100% / var(--colunas));
+  background: #fff;
+}
+
+/* Em cem passagens, as aprovadas em Azul Pulso e a que sobra só no contorno. */
+.pontos--cem {
+  background-image: radial-gradient(circle closest-side, var(--pulso) 0 60%, transparent 66%);
+}
+
+.pontos--cem b {
+  background: radial-gradient(circle closest-side, #fff 0 34%, #8e9bd6 40% 60%, #fff 66%);
+}
+
+.medicao--erros .pontos {
+  max-width: 30rem;
+}
+
+.medicao--cem .pontos {
+  max-width: 9rem;
+}
+
+/* Dez conversas novas, uma estrela por conversa. */
+.dez {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(0.25rem, 1.3vw, 1.25rem);
+  color: var(--pulso);
+}
+
+.dez svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dez__vazia {
+  fill: none;
+  stroke: #8e9bd6;
+  stroke-width: 3;
+}
+
+.medicao--volume {
+  gap: 0;
+}
+
+.medicao--volume .medicao__frase + .medicao__frase {
+  margin-top: 1.125rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--fio);
+}
+
+.prova__nota {
+  max-width: 62em;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+@media (min-width: 700px) {
+  .medicao--cem {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .medicao--cem .pontos {
+    flex: none;
+    width: 9rem;
+  }
+
+  .medicao--volume {
+    flex-direction: row;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .medicao--volume .medicao__frase {
+    flex: 1;
+  }
+
+  .medicao--volume .medicao__frase + .medicao__frase {
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: clamp(1.5rem, 4vw, 4rem);
+    border-top: 0;
+    border-left: 1px solid var(--fio);
+  }
+}
+
+@media (min-width: 1000px) {
+  .prova__cabeca {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+
+  .prova__grade {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .medicao--erros {
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 2;
+  }
+
+  .medicao--dez,
+  .medicao--cem {
+    grid-column: 6 / span 7;
+  }
+
+  /* As estrelas e a frase ficam juntas no meio do quadro, como o desenho e a frase do vizinho. */
+  .medicao--dez {
+    justify-content: center;
+  }
+
+  .medicao--volume {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- 11:00: onde a IA entra ---------- */
+
+.quadros {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Cada quadro é o link inteiro: o nome, a frase e um pedaço da tela do produto. */
+.quadro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-height: clamp(19rem, 27vw, 24rem);
+  padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  border-radius: var(--canto);
+  background: var(--chao);
+  color: var(--tinta);
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.3s var(--saida),
+    box-shadow 0.3s var(--saida);
+}
+
+.quadro__texto {
+  max-width: 25rem;
+}
+
+.quadro h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.quadro__texto p {
+  margin-top: 0.625rem;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.quadro__ir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--pulso);
+}
+
+.quadro__ir svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform 0.3s var(--saida);
+}
+
+.quadro__peca {
+  margin-top: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quadro:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 34px 50px -34px rgb(7 23 79 / 0.45);
+  }
+
+  .quadro:hover .quadro__ir svg {
+    transform: translateX(4px);
+  }
+}
+
+/* Chat SPX e consultoria: o desenho da marca, cortado pelo quadro. */
+.quadro__desenho {
+  display: block;
+  width: min(74%, 17rem);
+  height: auto;
+  margin: 0 -0.5rem -3.25rem auto;
+}
+
+.quadro__canais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.quadro__canais span {
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* VoxIA: uma ligação em curso. */
+.quadro--voxia {
+  background: var(--profundo);
+  color: #fff;
+}
+
+.quadro--voxia .quadro__texto p {
+  color: var(--sobre-profundo);
+}
+
+.quadro--voxia .quadro__ir {
+  color: #fff;
+}
+
+.mundo .quadro--voxia:focus-visible {
+  outline-color: var(--pulso);
+}
+
+.ligacao__estado,
+.ligacao__feito {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ligacao__estado svg,
+.ligacao__feito svg {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.4375rem;
+  border-radius: 50%;
+}
+
+.ligacao__estado svg {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.ligacao__feito svg {
+  background: var(--verde);
+  color: var(--profundo);
+}
+
+.ligacao__onda {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 3.75rem;
+  margin-block: 0.875rem;
+}
+
+.ligacao__onda i {
+  flex: 1;
+  min-height: 3px;
+  border-radius: 999px;
+  background: var(--horizonte);
+}
+
+@keyframes onda {
+  50% {
+    transform: scaleY(0.42);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ligacao__onda i {
+    animation: onda 1.15s ease-in-out infinite;
+  }
+
+  /* A onda só se mexe com a dobra à vista. */
+  .solucoes[data-fora] .ligacao__onda i {
+    animation-play-state: paused;
+  }
+}
+
+/* Automações: uma cobrança pronta, esperando a aprovação de quem decide. */
+.aprovacao__nome {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.aprovacao ul {
+  margin-top: 0.625rem;
+}
+
+.aprovacao li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.6875rem;
+  border-top: 1px solid #dde2f4;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.aprovacao li svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.3125rem;
+  border-radius: 50%;
+  background: var(--pulso);
+  color: #fff;
+}
+
+/* A decisão é da pessoa: o passo fica em aberto até ela aprovar (passe o cursor no quadro). */
+.aprovacao li.aprovacao__decisao svg {
+  background: transparent;
+  color: transparent;
+  box-shadow: inset 0 0 0 1.5px #8e9bd6;
+  transition:
+    background-color 0.25s ease-out,
+    color 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.aprovacao__espera,
+.aprovacao__feita {
+  grid-area: 1 / 2;
+  transition: opacity 0.25s ease-out;
+}
+
+.aprovacao__espera {
+  color: var(--tinta-2);
+}
+
+.aprovacao__feita {
+  font-weight: 700;
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quadro--automacoes:hover .aprovacao__decisao svg,
+  .quadro--automacoes:focus-visible .aprovacao__decisao svg {
+    background: var(--verde);
+    color: var(--profundo);
+    box-shadow: none;
+  }
+
+  .quadro--automacoes:hover .aprovacao__espera,
+  .quadro--automacoes:focus-visible .aprovacao__espera {
+    opacity: 0;
+  }
+
+  .quadro--automacoes:hover .aprovacao__feita,
+  .quadro--automacoes:focus-visible .aprovacao__feita {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 900px) {
+  .quadros {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .quadro--chat,
+  .quadro--consultoria {
+    grid-column: span 7;
+  }
+
+  .quadro--voxia,
+  .quadro--automacoes {
+    grid-column: span 5;
+  }
+
+  /* Nos quadros largos o texto fica à esquerda e o desenho desce pelo canto direito. */
+  .quadro--chat .quadro__texto,
+  .quadro--consultoria .quadro__texto {
+    max-width: 52%;
+  }
+
+  .quadro--chat .quadro__desenho,
+  .quadro--consultoria .quadro__desenho {
+    position: absolute;
+    right: -1.25rem;
+    bottom: -2.75rem;
+    z-index: -1;
+    width: 46%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .quadro--consultoria .quadro__desenho {
+    width: 50%;
+    bottom: -2rem;
+  }
+}
+
+/* ---------- 13:30: como começa ---------- */
+
+.comeco__grade {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.comeco__depois {
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Aqui a ordem é a informação: os passos são numerados. */
+.passos {
+  margin-top: 0.875rem;
+  counter-reset: passo;
+}
+
+.passos li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0 0.875rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid #dde2f4;
+  counter-increment: passo;
+}
+
+.passos li:last-child {
+  border-bottom: 1px solid #dde2f4;
+}
+
+.passos li::before {
+  content: counter(passo);
+  grid-row: span 2;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  color: var(--pulso);
+}
+
+.passos h4 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.passos p {
+  margin-top: 0.25rem;
+  line-height: 1.55;
+  color: var(--tinta-2);
+}
+
+/* O recado: a mensagem do WhatsApp já escrita, num balão que o visitante pode mudar. */
+.recado {
+  padding: clamp(1.375rem, 2.6vw, 2rem);
+  border-radius: var(--canto);
+  background: #fff;
+  box-shadow: 0 44px 70px -48px rgb(7 23 79 / 0.5);
+}
+
+.recado__para {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.125rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--fio);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.recado__para span {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-2);
+}
+
+.recado label {
+  display: block;
+  margin-top: 1.125rem;
+  font-size: 0.9375rem;
+  color: var(--tinta-2);
+}
+
+.recado textarea {
+  display: block;
+  width: 100%;
+  min-height: 7.5rem;
+  margin-top: 0.625rem;
+  padding: 0.875rem 1.0625rem;
+  border: 1px solid transparent;
+  border-radius: 1.25rem 1.25rem 0.375rem;
+  background: var(--chao);
+  color: var(--tinta);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
+  transition: border-color 0.2s ease-out;
+}
+
+.recado textarea:hover {
+  border-color: #c4cdf0;
+}
+
+.mundo .recado textarea:focus-visible {
+  outline: none;
+  border-color: var(--pulso);
+  border-radius: 1.25rem 1.25rem 0.375rem;
+}
+
+.recado .chamar {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.recado__nota {
+  margin-top: 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--tinta-2);
+}
+
+@media (min-width: 1000px) {
+  .comeco__grade {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: start;
+  }
+
+  .recado {
+    position: sticky;
+    top: calc(var(--cabecalho) + 2rem);
+  }
+}
