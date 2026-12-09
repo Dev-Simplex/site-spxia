@@ -187,7 +187,7 @@ const en: Dictionary = {
     desc: "Book a free diagnosis. In 30 minutes, we'll show you where AI can help your routine first.",
     cta: 'Book a free diagnosis',
     emailCta: 'Email us',
-    email: 'contato@simplexsolucoes.com.br',
+    email: 'contato@spx.ia.br',
     whatsappCta: 'Talk to us directly',
     whatsapp: '+55 66 99657-1379',
     whatsappText: "Hi! I found SPXia's website and would like to talk.",
