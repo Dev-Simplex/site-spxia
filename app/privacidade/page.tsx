@@ -70,7 +70,8 @@ const englishSections = [
       "The app uses two third-party services, limited to the following purposes.",
       "Google Firebase Cloud Messaging (FCM) delivers new-message notifications to the device. It stores a device identifier called a push token. This token identifies the app installation, not the person, and is used exclusively to route notifications to the correct device.",
       "Sentry receives automatic app error and crash reports, which the technical team uses to diagnose and fix problems.",
-      "Conversation content is not sent to these services. Both may process data outside Brazil; international transfers then take place under article 33 of the LGPD, supported by the contractual clauses and data protection safeguards offered by these providers."
+      "Conversation content is not sent to these services. Both may process data outside Brazil; international transfers then take place under article 33 of the LGPD, supported by the contractual clauses and data protection safeguards offered by these providers.",
+      "On the spx.ia.br website, outside the app: the AI customer service demo sends what you type to Anthropic, the company that provides the artificial intelligence model, only to generate the reply, and this processing may take place outside Brazil. SPX does not record that conversation on its servers. Do not type personal data in that field."
     ]
   },
   {
@@ -141,8 +142,8 @@ export default function PoliticaDePrivacidadeChatSPX() {
       titleEn="Privacy policy"
       intro="Como o Chat SPX trata dados pessoais e como exercer seus direitos."
       introEn="How Chat SPX handles personal data and how to exercise your rights."
-      updatedAt="10 de agosto de 2026"
-      updatedAtEn="August 10, 2026"
+      updatedAt="8 de dezembro de 2026"
+      updatedAtEn="December 8, 2026"
       toc={toc}
       childrenEn={<>
         {englishSections.map((section, index) => (
@@ -287,6 +288,13 @@ export default function PoliticaDePrivacidadeChatSPX() {
           do Brasil; nesse caso, a transferência internacional ocorre nos termos do artigo 33 da
           LGPD, amparada nas cláusulas contratuais e nas garantias de proteção oferecidas por esses
           fornecedores.
+        </p>
+        <p>
+          <LegalTerm>No site spx.ia.br, fora do aplicativo:</LegalTerm> a demonstração de
+          atendimento com IA envia o que você escreve à Anthropic, empresa que fornece o modelo de
+          inteligência artificial, só para gerar a resposta, e esse processamento pode ocorrer fora
+          do Brasil. A SPX não grava essa conversa em seus servidores. Não escreva dados pessoais
+          nesse campo.
         </p>
       </LegalSection>
 
