@@ -4,7 +4,7 @@
  */
 export const CONTATO = {
   whatsappEscrito: "(66) 99657-1379",
-  email: "contato@simplexsolucoes.com.br",
+  email: "contato@spx.ia.br",
   cidade: "Sinop · Mato Grosso",
   endereco: "Av. das Figueiras, 1646, sala 8 · Setor Comercial · Sinop/MT",
   razaoSocial: "SPX Inteligência e Desenvolvimento LTDA",
